@@ -148,7 +148,7 @@ La prueba concurrente usa dos conexiones en un proceso aislado: debe confirmar u
 - `parking/management/commands/`: semilla y procesador de ausencias.
 - `parking/tests/`: pruebas unitarias, de integración, migración y concurrencia.
 
-Se conserva una sola app de dominio con separación por responsabilidades. Las funciones de la demo `ParqueoU_Demo_v3/ParqueoU_Demo_v1` del equipo se usaron como referencia funcional para vehículos, perfiles, confirmación, reportes, auditoría y orientación de próxima reserva. La integración utiliza los modelos, servicios y mecanismos de seguridad de Django.
+Se conserva una sola app de dominio con módulos separados por dominio y por capa, según el [ADR-003](docs/adr/ADR-003-organizacion-por-dominio.md); la [arquitectura](docs/arquitectura.md) incluye los diagramas de contexto y de módulos. Las funciones de la demo `ParqueoU_Demo_v3/ParqueoU_Demo_v1` del equipo se usaron como referencia funcional para vehículos, perfiles, confirmación, reportes, auditoría y orientación de próxima reserva. La integración utiliza los modelos, servicios y mecanismos de seguridad de Django.
 
 ## Actualizar una instalación existente
 
@@ -165,7 +165,7 @@ Vuelve a ejecutar `seed_demo` en el entorno demo para agregar roles, asignacione
 | Elemento | Incremento disponible | Pendiente |
 | --- | --- | --- |
 | TT-01 | Monolito, migraciones, README, CI, pruebas, Docker Compose y SQL Server 2022 validado en CI | Ninguno; la estructura por dominio se resolvió en el ADR-003 |
-| TT-02 | Organización y decisiones descritas en README | Diagramas y ADR formales |
+| TT-02 | [Arquitectura](docs/arquitectura.md) con diagramas de contexto y módulos, y [ADR-001 a ADR-003](docs/adr/) | Ninguno |
 | HU-01 | Horario de clases, vehículo sin traslapes, QR local y cancelación | Revisión de aceptación del equipo |
 | HU-02 | Capacidad por intervalo y prueba concurrente del último cupo | Carga y validación al migrar de motor |
 | HU-03 | Visitantes autorizados por administración, placa/franja y código/QR compartible | Revisión de aceptación del equipo |
