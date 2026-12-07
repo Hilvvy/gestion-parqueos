@@ -110,7 +110,8 @@ class ReservationService:
             ).exists()
         ):
             raise ValidationError("La reserva debe estar dentro de uno de tus horarios de clases.")
-        # SQLite usa BEGIN IMMEDIATE; la fila del parqueo también protege la asignación.
+        # SQLite usa BEGIN IMMEDIATE; en SQL Server el UPDATE y select_for_update bloquean
+        # la fila del parqueo, de modo que las asignaciones del mismo parqueo se serializan.
         if parking_lot is None:
             from .queries import interval_recommendations
 

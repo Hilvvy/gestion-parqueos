@@ -1,4 +1,8 @@
-"""Proceso aislado para probar bloqueos reales sobre un archivo SQLite."""
+"""Proceso aislado para probar bloqueos reales sobre SQLite o SQL Server.
+
+Con SQLite usa el archivo indicado en PARKING_DATABASE_PATH. Con SQL Server usa una base
+dedicada (PARKING_DB_NAME) que se recrea al inicio para no depender de ejecuciones previas.
+"""
 
 import json
 import os
@@ -30,6 +34,10 @@ from parking.models import (  # noqa: E402
 )
 from parking.services import ReservationService  # noqa: E402
 
+if connections["default"].vendor == "microsoft":
+    from scripts.ensure_database import ensure_database  # noqa: E402
+
+    ensure_database(recreate=True)
 call_command("migrate", verbosity=0)
 lot = ParkingLot.objects.create(name="Último espacio", capacity=1)
 start = timezone.now() + timedelta(days=1)
