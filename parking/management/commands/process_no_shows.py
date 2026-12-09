@@ -1,7 +1,7 @@
 import time
 
 from django.core.management.base import BaseCommand, CommandError
-from django.db import OperationalError, close_old_connections
+from django.db import OperationalError, close_old_connections, connection
 
 from parking.services import ReservationService
 
@@ -29,7 +29,10 @@ class Command(BaseCommand):
                         raise
                     self.stderr.write("Base ocupada; se reintentará en el siguiente ciclo.")
                 finally:
-                    close_old_connections()
+                    # Renueva conexiones viejas entre ciclos, pero nunca cierra la conexión
+                    # de una transacción abierta por quien invoca el comando.
+                    if not connection.in_atomic_block:
+                        close_old_connections()
                 if not options["watch"]:
                     break
                 time.sleep(options["interval"])

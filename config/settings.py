@@ -43,13 +43,34 @@ TEMPLATES = [
     }
 ]
 WSGI_APPLICATION = "config.wsgi.application"
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": os.getenv("PARKING_DATABASE_PATH", BASE_DIR / "db.sqlite3"),
-        "OPTIONS": {"timeout": 20, "transaction_mode": "IMMEDIATE"},
+PARKING_DB_ENGINE = os.getenv("PARKING_DB_ENGINE", "sqlite").lower()
+if PARKING_DB_ENGINE == "sqlserver":
+    # Microsoft SQL Server mediante mssql-django y el controlador ODBC 18.
+    DATABASES = {
+        "default": {
+            "ENGINE": "mssql",
+            "NAME": os.getenv("PARKING_DB_NAME", "gestion_parqueos"),
+            "USER": os.getenv("PARKING_DB_USER", "sa"),
+            "PASSWORD": os.getenv("PARKING_DB_PASSWORD", ""),
+            "HOST": os.getenv("PARKING_DB_HOST", "localhost"),
+            "PORT": os.getenv("PARKING_DB_PORT", "1433"),
+            "OPTIONS": {
+                "driver": os.getenv("PARKING_DB_DRIVER", "ODBC Driver 18 for SQL Server"),
+                "extra_params": os.getenv("PARKING_DB_EXTRA_PARAMS", "TrustServerCertificate=yes"),
+            },
+            "TEST": {"NAME": os.getenv("PARKING_DB_TEST_NAME", "test_gestion_parqueos")},
+        }
     }
-}
+elif PARKING_DB_ENGINE == "sqlite":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": os.getenv("PARKING_DATABASE_PATH", BASE_DIR / "db.sqlite3"),
+            "OPTIONS": {"timeout": 20, "transaction_mode": "IMMEDIATE"},
+        }
+    }
+else:
+    raise RuntimeError("PARKING_DB_ENGINE debe ser 'sqlite' o 'sqlserver'.")
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},

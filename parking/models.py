@@ -46,7 +46,8 @@ class UserProfile(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=["national_id"],
-                condition=~Q(national_id=""),
+                # SQL Server no admite NOT en índices filtrados; "> ''" equivale a no vacía.
+                condition=Q(national_id__gt=""),
                 name="unique_nonempty_national_id",
             )
         ]

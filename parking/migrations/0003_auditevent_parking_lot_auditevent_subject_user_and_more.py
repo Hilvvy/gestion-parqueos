@@ -96,7 +96,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='userprofile',
-            constraint=models.UniqueConstraint(condition=models.Q(('national_id', ''), _negated=True), fields=('national_id',), name='unique_nonempty_national_id'),
+            constraint=models.UniqueConstraint(condition=models.Q(('national_id__gt', '')), fields=('national_id',), name='unique_nonempty_national_id'),
         ),
         migrations.RunPython(grant_management_access, migrations.RunPython.noop),
     ]

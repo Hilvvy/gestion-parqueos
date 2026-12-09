@@ -4,7 +4,7 @@ Monolito Django para reservar espacios dentro del horario de clases, registrar i
 
 ## Requisitos y ejecución
 
-Python 3.12, Git y un navegador. La base local es SQLite; no requiere SQL Server ni Docker en esta etapa.
+Python 3.12, Git y un navegador. La base predeterminada es SQLite, que no requiere instalar nada adicional. Para trabajar con Microsoft SQL Server, el motor objetivo, consulta [Docker Compose y SQL Server](#docker-compose-y-sql-server).
 
 ```powershell
 git clone https://github.com/Hilvvy/gestion-parqueos.git
@@ -29,6 +29,36 @@ También puedes usar dos terminales dentro del proyecto:
 ```
 
 `process_no_shows` sin `--watch` ejecuta una sola pasada, útil también desde un programador de tareas. El procesador revisa cada 15 segundos. La entrada valida el plazo en el servidor, incluso cuando el procesador está detenido.
+
+## Docker Compose y SQL Server
+
+Con Docker Desktop (o Docker Engine con Compose v2) el sistema completo se levanta con un solo comando: SQL Server 2022, la aplicación y el procesador de ausencias.
+
+```powershell
+copy .env.example .env      # define MSSQL_SA_PASSWORD con una clave robusta
+docker compose up --build
+```
+
+Abre http://localhost:8000. El arranque espera a que SQL Server esté disponible, crea la base `gestion_parqueos` si no existe y aplica las migraciones. Para cargar las cuentas demo:
+
+```powershell
+docker compose exec web python manage.py seed_demo
+```
+
+`docker compose down` detiene los servicios y conserva los datos en el volumen `mssql-data`; `docker compose down --volumes` también los elimina.
+
+Para usar SQL Server sin Docker se instala el [controlador ODBC 18](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server) y las dependencias de `requirements-sqlserver.txt`, y se definen las variables de entorno:
+
+| Variable | Valor predeterminado | Uso |
+| --- | --- | --- |
+| `PARKING_DB_ENGINE` | `sqlite` | `sqlserver` activa Microsoft SQL Server |
+| `PARKING_DB_HOST` / `PARKING_DB_PORT` | `localhost` / `1433` | Servidor |
+| `PARKING_DB_NAME` | `gestion_parqueos` | Base de datos (`scripts/ensure_database.py` la crea) |
+| `PARKING_DB_USER` / `PARKING_DB_PASSWORD` | `sa` / vacío | Credenciales |
+| `PARKING_DB_DRIVER` | `ODBC Driver 18 for SQL Server` | Controlador ODBC |
+| `PARKING_DB_EXTRA_PARAMS` | `TrustServerCertificate=yes` | Parámetros adicionales de conexión |
+
+El workflow **SQL Server y Docker** ejecuta en cada push y pull request la suite completa contra un SQL Server 2022 real, incluida la prueba concurrente del último cupo, y comprueba que `docker compose up` deja la aplicación respondiendo.
 
 ## Cuentas y datos de demostración
 
@@ -98,7 +128,7 @@ En **Mi perfil → Cambiar contraseña**, cualquier cuenta puede cambiar su prop
 
 La suite incluye pruebas de correo institucional, límite de 48 horas y exportación Excel, además de las pruebas de los flujos principales. GitHub Actions ejecuta los mismos controles en push y pull request. Las pruebas usan bases aisladas de los datos demo. Se incluyen reglas de horarios y capacidad, propiedad de vehículos, permisos, QR privado y cancelado, tolerancia y ausencia idempotente, historial/CSV, auditoría, migración de registros antiguos y dos solicitudes simultáneas por el último espacio, tanto con parqueo explícito como con asignación recomendada. También se prueban administración, perfiles ampliados, materias recurrentes, alertas, indicadores por mes local y el recorrido funcional completo.
 
-La prueba concurrente usa dos conexiones sobre un archivo SQLite temporal en un proceso aislado: debe confirmar una sola solicitud y rechazar la otra por capacidad. Se usa `BEGIN IMMEDIATE` en transacciones breves para evitar la carrera entre consultar el cupo y asignarlo. No equivale a una prueba de carga o a validar otro motor de base de datos.
+La prueba concurrente usa dos conexiones en un proceso aislado: debe confirmar una sola solicitud y rechazar la otra por capacidad. En SQLite usa un archivo temporal y `BEGIN IMMEDIATE`; en SQL Server usa una base dedicada que se recrea en cada ejecución, y el bloqueo de la fila del parqueo serializa las asignaciones. No equivale a una prueba de carga.
 
 ## Organización
 
@@ -118,7 +148,7 @@ La prueba concurrente usa dos conexiones sobre un archivo SQLite temporal en un 
 - `parking/management/commands/`: semilla y procesador de ausencias.
 - `parking/tests/`: pruebas unitarias, de integración, migración y concurrencia.
 
-Se conserva una sola app de dominio con separación por responsabilidades. Las funciones de la demo `ParqueoU_Demo_v3/ParqueoU_Demo_v1` del equipo se usaron como referencia funcional para vehículos, perfiles, confirmación, reportes, auditoría y orientación de próxima reserva. La integración utiliza los modelos, servicios y mecanismos de seguridad de Django.
+Se conserva una sola app de dominio con módulos separados por dominio y por capa, según el [ADR-003](docs/adr/ADR-003-organizacion-por-dominio.md); la [arquitectura](docs/arquitectura.md) incluye los diagramas de contexto y de módulos. Las funciones de la demo `ParqueoU_Demo_v3/ParqueoU_Demo_v1` del equipo se usaron como referencia funcional para vehículos, perfiles, confirmación, reportes, auditoría y orientación de próxima reserva. La integración utiliza los modelos, servicios y mecanismos de seguridad de Django.
 
 ## Actualizar una instalación existente
 
@@ -134,8 +164,8 @@ Vuelve a ejecutar `seed_demo` en el entorno demo para agregar roles, asignacione
 
 | Elemento | Incremento disponible | Pendiente |
 | --- | --- | --- |
-| TT-01 | Monolito, migraciones, README, CI y pruebas | Docker Compose, SQL Server y decisión de separación futura por apps |
-| TT-02 | Organización y decisiones descritas en README | Diagramas y ADR formales |
+| TT-01 | Monolito, migraciones, README, CI, pruebas, Docker Compose y SQL Server 2022 validado en CI | Ninguno; la estructura por dominio se resolvió en el ADR-003 |
+| TT-02 | [Arquitectura](docs/arquitectura.md) con diagramas de contexto y módulos, y [ADR-001 a ADR-003](docs/adr/) | Ninguno |
 | HU-01 | Horario de clases, vehículo sin traslapes, QR local y cancelación | Revisión de aceptación del equipo |
 | HU-02 | Capacidad por intervalo y prueba concurrente del último cupo | Carga y validación al migrar de motor |
 | HU-03 | Visitantes autorizados por administración, placa/franja y código/QR compartible | Revisión de aceptación del equipo |

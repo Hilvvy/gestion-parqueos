@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from django.conf import settings
 
 
 @pytest.mark.parametrize("automatic", [False, True])
@@ -15,6 +16,9 @@ def test_two_requests_for_last_space(tmp_path, automatic):
         "PYTHONIOENCODING": "utf-8",
         "AUTO_ASSIGN": "1" if automatic else "0",
     }
+    if settings.DATABASES["default"]["ENGINE"] == "mssql":
+        # Base propia por variante para no tocar la base de pruebas de Django.
+        env["PARKING_DB_NAME"] = f"concurrencia_{'automatica' if automatic else 'explicita'}"
     result = subprocess.run(
         [sys.executable, str(root / "parking/tests/concurrency_worker.py")],
         cwd=root,
