@@ -4,7 +4,9 @@ Monolito Django para reservar espacios dentro del horario de clases, registrar i
 
 ## Requisitos y ejecución
 
-Python 3.12, Git y un navegador. La base predeterminada es SQLite, que no requiere instalar nada adicional. Para trabajar con Microsoft SQL Server, el motor objetivo, consulta [Docker Compose y SQL Server](#docker-compose-y-sql-server).
+Python 3.12, 3.13 o 3.14, Git y un navegador. La base predeterminada es SQLite, que no requiere instalar nada adicional. Para trabajar con Microsoft SQL Server, el motor objetivo, consulta [Docker Compose y SQL Server](#docker-compose-y-sql-server). El workflow **Instalación limpia** repite estos pasos en Windows, macOS y Linux con las tres versiones de Python en cada cambio.
+
+**Windows (PowerShell)**
 
 ```powershell
 git clone https://github.com/Hilvvy/gestion-parqueos.git
@@ -13,12 +15,36 @@ python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python manage.py migrate
 .\.venv\Scripts\python manage.py seed_demo
-.\start.ps1
+.\start.cmd
 ```
 
-Abre http://127.0.0.1:8000. `start.ps1` inicia el servidor web y el procesador de ausencias; al terminar el servidor detiene ese procesador. Si ya existe un servidor en 8000, ciérralo antes de iniciar otro.
+**macOS o Linux**
 
-También puedes usar dos terminales dentro del proyecto:
+```bash
+git clone https://github.com/Hilvvy/gestion-parqueos.git
+cd gestion-parqueos
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python manage.py migrate
+.venv/bin/python manage.py seed_demo
+./start.sh
+```
+
+Abre http://127.0.0.1:8000. `start.cmd` (Windows) y `start.sh` (macOS y Linux) aplican las migraciones pendientes, inician el servidor web y el procesador de ausencias, y detienen el procesador al cerrar el servidor con Ctrl+C. Para usar otro puerto: `.\start.cmd -Port 8001` o `./start.sh 8001`.
+
+### Solución de problemas de instalación
+
+| Síntoma | Solución |
+| --- | --- |
+| `python` no se reconoce o abre Microsoft Store (Windows) | Instala Python desde python.org marcando "Add python.exe to PATH", o usa `py -3.12 -m venv .venv` |
+| `.\start.ps1` no se puede cargar porque la ejecución de scripts está deshabilitada | Usa `.\start.cmd`, que ejecuta el script sin cambiar la política del equipo |
+| "No se encontró el entorno virtual (.venv)" | Ejecuta los pasos de `venv` y `pip install` desde la carpeta del proyecto |
+| "El puerto 8000 ya está en uso" | Cierra el otro servidor o inicia en otro puerto (`-Port 8001` o `./start.sh 8001`) |
+| `no such table` al abrir una página | Ejecuta `manage.py migrate`; `start.cmd` y `start.sh` ya lo hacen al iniciar |
+| El ingreso rechaza la clave de las cuentas demo | `seed_demo` solo define la clave al crear cada cuenta; usa la que indicaste la primera vez |
+| `docker compose up` falla con `/bin/sh^M` | Vuelve a clonar el repositorio: `.gitattributes` fija los saltos de línea de los scripts |
+
+También puedes usar dos terminales dentro del proyecto (en macOS o Linux reemplaza `.\.venv\Scripts\python` por `.venv/bin/python`):
 
 ```powershell
 # Terminal 1

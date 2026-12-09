@@ -1,0 +1,86 @@
+name: Instalación limpia
+# Repite los pasos del README en una máquina nueva de cada sistema operativo y
+# comprueba que la aplicación arranca y que un usuario puede ingresar.
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: instalacion-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DEMO_PASSWORD: Instalacion.Demo.2026
+  DEMO_EMAIL: administracion.demo@ulacit.ed.cr
+
+jobs:
+  windows:
+    name: Windows · Python ${{ matrix.python }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Instalar según el README
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\python -m pip install -r requirements-dev.txt
+          .\.venv\Scripts\python manage.py migrate
+          .\.venv\Scripts\python manage.py seed_demo --password $env:DEMO_PASSWORD
+          .\.venv\Scripts\python manage.py check
+      - name: Iniciar con start.cmd y verificar el ingreso
+        shell: pwsh
+        run: |
+          $app = Start-Process -FilePath "cmd.exe" -ArgumentList "/c", "start.cmd" -PassThru -WindowStyle Hidden
+          try {
+            .\.venv\Scripts\python scripts\smoke_install.py --email $env:DEMO_EMAIL --password $env:DEMO_PASSWORD
+            $workers = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*process_no_shows*" }
+            if (-not $workers) { throw "El procesador de ausencias no está en ejecución." }
+            Write-Host "OK  procesador de ausencias en ejecución"
+          } finally {
+            & taskkill /PID $app.Id /T /F | Out-Null
+          }
+      - name: Suite de pruebas
+        shell: pwsh
+        run: .\.venv\Scripts\python -m pytest -q
+
+  unix:
+    name: ${{ matrix.os == 'macos-latest' && 'macOS' || 'Linux' }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Instalar según el README
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements-dev.txt
+          .venv/bin/python manage.py migrate
+          .venv/bin/python manage.py seed_demo --password "$DEMO_PASSWORD"
+          .venv/bin/python manage.py check
+      - name: Iniciar con start.sh y verificar el ingreso
+        run: |
+          ./start.sh > start.log 2>&1 &
+          APP=$!
+          trap 'kill $APP 2>/dev/null || true; pkill -f "manage.py" || true' EXIT
+          .venv/bin/python scripts/smoke_install.py --email "$DEMO_EMAIL" --password "$DEMO_PASSWORD"
+          pgrep -f "process_no_shows --watch" >/dev/null
+          echo "OK  procesador de ausencias en ejecución"
+      - name: Registro del arranque ante fallos
+        if: failure()
+        run: cat start.log || true
+      - name: Suite de pruebas
+        run: .venv/bin/python -m pytest -q
