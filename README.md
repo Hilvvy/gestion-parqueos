@@ -133,17 +133,27 @@ El workflow **SQL Server y Docker** ejecuta en cada push y pull request la suite
 
 ## Cuentas y datos de demostración
 
-`seed_demo` solicita una contraseña para las cuentas nuevas y nunca cambia las contraseñas existentes. No borra reservas ni vehículos previos. Configura estas cuentas:
+`seed_demo` solicita una contraseña para las cuentas nuevas (o la recibe con `--password`) y nunca cambia las contraseñas existentes. No borra datos y puede ejecutarse varias veces sin duplicar nada. Todas las cuentas ingresan con su correo:
 
-| Usuario | Acceso |
-| --- | --- |
-| estudiante | Vehículo DEMO123, perfil, siete días de horarios ficticios de 07:00 a 22:00 y reservas propias |
-| oficial | Grupo Seguridad y asignación a los tres parqueos demo |
-| administrador | Administración de usuarios/parqueos/reglamento dentro de la app, reportes, indicadores y auditoría |
+| Usuario | Correo | Para demostrar |
+| --- | --- | --- |
+| estudiante | estudiante.demo@ulacit.ed.cr | Vehículo DEMO123, horario semanal realista, historial de reservas y una reserva confirmada para su próxima clase (QR y cancelación) |
+| estudiante2 | andres.demo@ulacit.ed.cr | Motocicleta MOT456 dentro del Parqueo Norte: salida en vivo y ocupación física |
+| oficial | seguridad.demo@ulacit.ed.cr | Seguridad con los tres parqueos asignados: ingresos, salidas, ingresos excepcionales y modo sin conexión |
+| administrador | administracion.demo@ulacit.ed.cr | Superusuario de Administración: usuarios, parqueos, reglamento, visitas, reportes, indicadores y auditoría |
+| temporal | temporal.demo@ulacit.ed.cr | Clave temporal: al ingresar obliga a cambiarla |
+| exalumno | exalumno.demo@ulacit.ed.cr | Cuenta desactivada: no puede ingresar y se puede reactivar desde Administración |
 
-La cuenta `administrador` se crea como superusuario solo si no existía. El comando agrega los grupos correspondientes a las cuentas demo existentes. Está destinado al entorno académico local, no al aprovisionamiento de usuarios de una institución.
+El comando también genera, con las mismas reglas de negocio de la aplicación:
 
-Repite `seed_demo` para cargar nuevos días cuando los horarios demo caduquen. También puedes registrar materias semanales en **Materias**, o hacerlo para otro usuario desde **Administración → Usuarios → Materias**. Se generan de 1 a 16 semanas de clases, conservando fecha y hora precisas para validar las reservas. Los horarios registrados por el propio estudiante se muestran como **Autodeclarados**; son datos del prototipo, no una integración ni verificación institucional.
+- **Horarios de clases realistas** para tres semanas hacia adelante y dos hacia atrás. Por ejemplo, el estudiante principal tiene Pruebas de Aseguramiento de la Calidad lunes y miércoles de 18:00 a 21:00; una reserva fuera de esos bloques se rechaza.
+- **Una sesión de demostración** que cubre desde tres horas antes hasta catorce horas después de ejecutar el comando, para reservar y validar ingresos en vivo a cualquier hora de la presentación.
+- **Historial de dos semanas** con reservas finalizadas, canceladas y vencidas, una visita y un ingreso excepcional, de modo que reportes, indicadores y auditoría muestren datos.
+- **Una visita autorizada** para el día siguiente.
+
+Para presentar, ejecuta `seed_demo` el mismo día, unas horas antes, sobre una base nueva o la del entorno demo. Si ya existía la cuenta `estudiante` con otro correo, el comando lo conserva. El comando está destinado al entorno académico local, no al aprovisionamiento de usuarios de una institución.
+
+Repite `seed_demo` para extender los horarios demo cuando caduquen. También puedes registrar materias semanales en **Materias**, o hacerlo para otro usuario desde **Administración → Usuarios → Materias**. Se generan de 1 a 16 semanas de clases, conservando fecha y hora precisas para validar las reservas. Los horarios registrados por el propio estudiante se muestran como **Autodeclarados**; son datos del prototipo, no una integración ni verificación institucional.
 
 El acceso exige correo institucional **@ulacit.ed.cr**; ya no acepta el identificador corto de usuario. Los correos iniciales demo son `schinchillad502@ulacit.ed.cr`, `seguridad.demo@ulacit.ed.cr` y `administracion.demo@ulacit.ed.cr` cuando la cuenta no tenía correo. No se envían mensajes. Si existe un correo duplicado en datos anteriores, el acceso por ese correo se rechaza; el usuario sigue pudiendo entrar con su nombre. Las pantallas propias exigen el dominio exacto y evitan correos duplicados. El ejemplo del estudiante corresponde a Steven Chinchilla Delgado; no se inventa el sufijo institucional de otras personas. Los correos de seguridad/administración son alias ficticios del entorno demo y no prueban identidad ni conectan con el SSO de ULACIT.
 

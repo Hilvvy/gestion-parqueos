@@ -65,7 +65,7 @@ class LoginForm(AuthenticationForm):
             attrs={
                 "autofocus": True,
                 "autocomplete": "username",
-                "placeholder": "schinchillad502@ulacit.ed.cr",
+                "placeholder": "usuario@ulacit.ed.cr",
             }
         ),
     )
