@@ -4,21 +4,92 @@ Monolito Django para reservar espacios dentro del horario de clases, registrar i
 
 ## Requisitos y ejecución
 
-Python 3.12, Git y un navegador. La base predeterminada es SQLite, que no requiere instalar nada adicional. Para trabajar con Microsoft SQL Server, el motor objetivo, consulta [Docker Compose y SQL Server](#docker-compose-y-sql-server).
+Python 3.12, 3.13 o 3.14, Git y un navegador. La base predeterminada es SQLite, que no requiere instalar nada adicional. Para trabajar con Microsoft SQL Server, el motor objetivo, consulta [Docker Compose y SQL Server](#docker-compose-y-sql-server). El workflow **Instalación limpia** repite estos pasos en Windows, macOS y Linux con las tres versiones de Python en cada cambio.
+
+### Windows 10 u 11
+
+**1. Instalar los requisitos (solo la primera vez).** Abre PowerShell y ejecuta:
 
 ```powershell
-git clone https://github.com/Hilvvy/gestion-parqueos.git
-cd gestion-parqueos
-python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python manage.py migrate
-.\.venv\Scripts\python manage.py seed_demo
-.\start.ps1
+winget install --id Git.Git -e
+winget install --id Python.Python.3.12 -e
 ```
 
-Abre http://127.0.0.1:8000. `start.ps1` inicia el servidor web y el procesador de ausencias; al terminar el servidor detiene ese procesador. Si ya existe un servidor en 8000, ciérralo antes de iniciar otro.
+Si `winget` no está disponible, descarga Git desde https://git-scm.com/download/win y Python desde https://www.python.org/downloads/windows/; en el instalador de Python marca **Add python.exe to PATH**. Después **cierra y vuelve a abrir PowerShell** y comprueba que ambos responden:
 
-También puedes usar dos terminales dentro del proyecto:
+```powershell
+git --version
+py --version
+```
+
+**2. Descargar e instalar el proyecto.**
+
+```powershell
+cd $HOME\Documents
+git clone https://github.com/Hilvvy/gestion-parqueos.git
+cd gestion-parqueos
+py -3.12 -m venv .venv
+.\.venv\Scripts\python -m pip install --upgrade pip
+.\.venv\Scripts\python -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python manage.py migrate
+.\.venv\Scripts\python manage.py seed_demo --password "Parqueo#Demo26"
+```
+
+Si instalaste otra versión compatible, reemplaza `py -3.12` por `py -3.13` o `py -3.14`.
+
+**3. Iniciar la aplicación.**
+
+```powershell
+.\start.cmd
+```
+
+Para las siguientes sesiones basta con `cd $HOME\Documents\gestion-parqueos` y `.\start.cmd`. Los mismos comandos funcionan en el Símbolo del sistema (CMD), salvo `cd $HOME\Documents`, que allí se escribe `cd %USERPROFILE%\Documents`.
+
+### macOS
+
+**1. Instalar los requisitos (solo la primera vez).** Git viene con las herramientas de línea de comandos de Xcode (`xcode-select --install`). macOS incluye un Python 3.9 que no es compatible; instala una versión soportada con [Homebrew](https://brew.sh) (`brew install python@3.12`) o desde https://www.python.org/downloads/macos/ y comprueba con `python3 --version` que sea 3.12 o superior.
+
+**2. Descargar, instalar e iniciar.** En la Terminal:
+
+```bash
+cd ~
+git clone https://github.com/Hilvvy/gestion-parqueos.git
+cd gestion-parqueos
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python manage.py migrate
+.venv/bin/python manage.py seed_demo --password 'Parqueo#Demo26'
+./start.sh
+```
+
+Si `python3 --version` muestra una versión anterior a 3.12, crea el entorno con `python3.12 -m venv .venv`. Para las siguientes sesiones basta con `cd ~/gestion-parqueos` y `./start.sh`.
+
+### Linux
+
+Instala Git y Python 3.12 o superior con el gestor de paquetes de la distribución (por ejemplo `sudo apt install git python3 python3-venv` en Ubuntu 24.04) y sigue los mismos comandos de macOS.
+
+### Contraseña de las cuentas demo
+
+`seed_demo` asigna la contraseña indicada a todas las cuentas que crea, incluida la clave temporal de `temporal.demo@ulacit.ed.cr`. Debe cumplir los validadores de Django: al menos 8 caracteres, no ser solo números, no ser una contraseña común y no parecerse a partes de los correos demo (`estudiante`, `andres`, `seguridad`, `administracion`, `temporal`, `exalumno`, `demo` o `ulacit`). Por eso `Ulacit2026!` se rechaza y `Parqueo#Demo26` funciona. Si omites `--password`, el comando la solicita; al escribirla no se muestra ningún carácter en pantalla.
+
+Abre http://127.0.0.1:8000. `start.cmd` (Windows) y `start.sh` (macOS y Linux) aplican las migraciones pendientes, inician el servidor web y el procesador de ausencias, y detienen el procesador al cerrar el servidor con Ctrl+C. Para usar otro puerto: `.\start.cmd -Port 8001` o `./start.sh 8001`.
+
+### Solución de problemas de instalación
+
+| Síntoma | Solución |
+| --- | --- |
+| `git` o `py` no se reconocen (Windows) | Instala los requisitos del paso 1 y cierra y vuelve a abrir PowerShell para que tome el nuevo PATH |
+| `python` no se reconoce o abre Microsoft Store (Windows) | Usa `py -3.12 -m venv .venv`, o instala Python desde python.org marcando "Add python.exe to PATH" |
+| `seed_demo` termina con "La contraseña es demasiado similar..." u otro `ValidationError` | Elige una contraseña según [Contraseña de las cuentas demo](#contraseña-de-las-cuentas-demo), borra `db.sqlite3` y repite `migrate` y `seed_demo` |
+| `.\start.ps1` no se puede cargar porque la ejecución de scripts está deshabilitada | Usa `.\start.cmd`, que ejecuta el script sin cambiar la política del equipo |
+| "No se encontró el entorno virtual (.venv)" | Ejecuta los pasos de `venv` y `pip install` desde la carpeta del proyecto |
+| "El puerto 8000 ya está en uso" | Cierra el otro servidor o inicia en otro puerto (`-Port 8001` o `./start.sh 8001`) |
+| `no such table` al abrir una página | Ejecuta `manage.py migrate`; `start.cmd` y `start.sh` ya lo hacen al iniciar |
+| El ingreso rechaza la clave de las cuentas demo | `seed_demo` solo define la clave al crear cada cuenta; usa la que indicaste la primera vez |
+| `docker compose up` falla con `/bin/sh^M` | Vuelve a clonar el repositorio: `.gitattributes` fija los saltos de línea de los scripts |
+
+También puedes usar dos terminales dentro del proyecto (en macOS o Linux reemplaza `.\.venv\Scripts\python` por `.venv/bin/python`):
 
 ```powershell
 # Terminal 1
