@@ -124,7 +124,24 @@ En **Mi perfil → Cambiar contraseña**, cualquier cuenta puede cambiar su prop
 .\.venv\Scripts\ruff format --check .
 .\.venv\Scripts\python manage.py check
 .\.venv\Scripts\python manage.py makemigrations --check --dry-run
+
+# Cobertura y seguridad (mismos criterios que el pipeline)
+.\.venv\Scripts\python -m pytest -q --cov=parking --cov=config --cov-fail-under=90
+.\.venv\Scripts\pip-audit -r requirements.txt
+.\.venv\Scripts\bandit -r parking config -x parking/tests,parking/migrations --severity-level medium
 ```
+
+### Pipeline de integración continua
+
+El workflow **Calidad** se activa en cada push y pull request y se organiza en tres trabajos:
+
+| Trabajo | Controles | Criterio de aprobación |
+| --- | --- | --- |
+| Análisis estático y configuración | Ruff (estilo y formato), `manage.py check`, migraciones pendientes | Sin hallazgos ni cambios de modelo sin migración |
+| Pruebas y cobertura | pytest con cobertura y pruebas Node de sincronización sin conexión | Toda la suite aprueba y la cobertura de líneas es de al menos 90 % |
+| Análisis de seguridad | pip-audit sobre las dependencias de ejecución y Bandit sobre el código | Sin vulnerabilidades conocidas ni hallazgos de severidad media o alta |
+
+Los dos últimos trabajos dependen del primero y se ejecutan en paralelo. Cada ejecución publica los artefactos `reportes-pruebas` (JUnit, cobertura XML y HTML) y `reportes-seguridad` (JSON de pip-audit y Bandit) durante 30 días, y muestra el porcentaje de cobertura en el resumen de la ejecución. Bandit reporta dos hallazgos de severidad baja que corresponden al valor local por defecto de `SECRET_KEY`, que la configuración rechaza cuando `DEBUG` está desactivado, y a la ruta `/clave/` del cambio de contraseña; quedan visibles en el reporte y no bloquean la integración. El despliegue no se automatiza en el alcance académico.
 
 La suite incluye pruebas de correo institucional, límite de 48 horas y exportación Excel, además de las pruebas de los flujos principales. GitHub Actions ejecuta los mismos controles en push y pull request. Las pruebas usan bases aisladas de los datos demo. Se incluyen reglas de horarios y capacidad, propiedad de vehículos, permisos, QR privado y cancelado, tolerancia y ausencia idempotente, historial/CSV, auditoría, migración de registros antiguos y dos solicitudes simultáneas por el último espacio, tanto con parqueo explícito como con asignación recomendada. También se prueban administración, perfiles ampliados, materias recurrentes, alertas, indicadores por mes local y el recorrido funcional completo.
 

@@ -4,8 +4,13 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: calidad-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  tests:
+  analisis:
+    name: Análisis estático y configuración
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,12 +19,82 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements-dev.txt
-      - run: ruff check .
-      - run: ruff format --check .
-      - run: python manage.py check
-      - run: python manage.py makemigrations --check --dry-run
-      - run: pytest -q
+      - name: Estilo (Ruff)
+        run: ruff check .
+      - name: Formato (Ruff)
+        run: ruff format --check .
+      - name: Configuración de Django
+        run: python manage.py check
+      - name: Migraciones pendientes
+        run: python manage.py makemigrations --check --dry-run
+
+  pruebas:
+    name: Pruebas y cobertura
+    needs: analisis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Pruebas Python con cobertura
+        run: >-
+          pytest -q
+          --cov=parking --cov=config
+          --cov-report=term-missing:skip-covered
+          --cov-report=xml:reportes/coverage.xml
+          --cov-report=html:reportes/cobertura-html
+          --cov-fail-under=90
+          --junitxml=reportes/pruebas-junit.xml
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test scripts/offline-sync.test.cjs
+      - name: Pruebas JavaScript de sincronización sin conexión
+        run: node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reportes/offline-junit.xml scripts/offline-sync.test.cjs
+      - name: Resumen de cobertura
+        if: always()
+        run: |
+          if [ -f reportes/coverage.xml ]; then
+            python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import xml.etree.ElementTree as ET
+          rate = float(ET.parse("reportes/coverage.xml").getroot().get("line-rate")) * 100
+          print(f"### Cobertura de líneas: {rate:.1f} % (mínimo exigido: 90 %)")
+          PY
+          fi
+      - name: Publicar reportes de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-pruebas
+          path: reportes/
+          retention-days: 30
+
+  seguridad:
+    name: Análisis de seguridad
+    needs: analisis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Vulnerabilidades conocidas en dependencias (pip-audit)
+        run: |
+          mkdir -p reportes
+          pip-audit -r requirements.txt --format json --output reportes/pip-audit.json
+          pip-audit -r requirements.txt
+      - name: Análisis de código (Bandit, severidad media o alta)
+        run: |
+          bandit -r parking config -x parking/tests,parking/migrations -f json -o reportes/bandit.json --exit-zero
+          bandit -r parking config -x parking/tests,parking/migrations --severity-level medium
+      - name: Publicar reportes de seguridad
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-seguridad
+          path: reportes/
+          retention-days: 30
