@@ -12,6 +12,8 @@ from getpass import getpass
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
@@ -86,6 +88,7 @@ class Command(BaseCommand):
             help="Crea cuentas y horarios, pero no el historial de reservas.",
         )
 
+    @transaction.atomic
     def handle(self, *args, **options):
         password = options["password"] or getpass("Contraseña para las cuentas nuevas: ")
         if len(password) < 8:
@@ -118,12 +121,18 @@ class Command(BaseCommand):
     def _accounts(self, password):
         security, administrators = configure_roles()
         users = {}
+        self.created_users = set()
         for username, (email, first, last, role) in ACCOUNTS.items():
             user, created = get_user_model().objects.get_or_create(
                 username=username,
                 defaults={"is_staff": role == "admin", "is_superuser": role == "admin"},
             )
             if created:
+                try:
+                    validate_password(password, user)
+                except ValidationError as error:
+                    raise CommandError(" ".join(error.messages)) from error
+                self.created_users.add(username)
                 user.set_password(password)
                 user.first_name, user.last_name = first, last
             if not user.email or user.email.endswith("@parqueos.example"):
@@ -341,8 +350,7 @@ class Command(BaseCommand):
 
     def _special_accounts(self, password):
         temporal = self.users["temporal"]
-        profile = UserProfile.objects.get(user=temporal)
-        if not profile.must_change_password and not temporal.last_login:
+        if "temporal" in self.created_users:
             # La clave temporal debe diferir de la actual: se anula antes del restablecimiento.
             temporal.set_unusable_password()
             temporal.save(update_fields=["password"])
@@ -352,7 +360,7 @@ class Command(BaseCommand):
                 temporary_password=password,
             )
         exalumno = self.users["exalumno"]
-        if exalumno.is_active and not exalumno.last_login:
+        if "exalumno" in self.created_users:
             exalumno.is_active = False
             exalumno.save(update_fields=["is_active"])
 
@@ -367,7 +375,7 @@ class Command(BaseCommand):
             "exalumno": "Cuenta desactivada",
         }
         for username, label in roles.items():
-            self.stdout.write(f"  {ACCOUNTS[username][0]:<36} {label}")
+            self.stdout.write(f"  {self.users[username].email:<36} {label}")
         self.stdout.write(f"Historial: {history} reservas.")
         if today:
             self.stdout.write("Jornada preparada: " + "; ".join(today) + ".")

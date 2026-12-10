@@ -76,6 +76,34 @@ def test_running_twice_does_not_duplicate_data():
 
 
 @pytest.mark.django_db
+def test_existing_special_accounts_keep_password_email_and_active_state():
+    users = get_user_model()
+    for name in ("temporal", "exalumno"):
+        users.objects.create_user(
+            name, email=f"{name}.anterior@ulacit.ed.cr", password="Anterior#2026"
+        )
+    output = seed()
+    for name in ("temporal", "exalumno"):
+        user = users.objects.get(username=name)
+        assert user.check_password("Anterior#2026")
+        assert user.is_active
+        assert not UserProfile.objects.get(user=user).must_change_password
+        assert user.email in output
+
+
+@pytest.mark.django_db
+def test_invalid_demo_password_leaves_database_unchanged():
+    from django.core.management.base import CommandError
+
+    from parking.models import ParkingLot
+
+    with pytest.raises(CommandError):
+        call_command("seed_demo", password="12345678", stdout=StringIO())
+    assert not get_user_model().objects.exists()
+    assert not ParkingLot.objects.exists()
+
+
+@pytest.mark.django_db
 @pytest.mark.parametrize(
     "moment",
     ["2026-12-13 23:30", "2026-12-14 06:00", "2026-12-16 12:00", "2026-12-18 21:30"],
