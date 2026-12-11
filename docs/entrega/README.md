@@ -23,7 +23,6 @@ Código de producto evaluado: 32b9720 (PR #65, cambio probado cd0467b). Fecha: 1
 
 1. Ejecutar y confirmar la prueba cruzada con Grupo 2 (#48).
 2. Confirmar fechas y compromiso original por Sprint para calcular cumplimiento (#54).
-3. Conformidad general del proyecto y las historias recibida; ver conformidad-equipo.md (#57).
 4. Localizar grabación del 30/09 y realizar dos Daily y una Sprint Review reales (#53).
 5. Revisar el informe consolidado, los manuales y el guion antes de la entrega y defensa.
 

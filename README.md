@@ -2,7 +2,7 @@
 
 Monolito Django para reservar espacios dentro del horario de clases, registrar ingresos y salidas y consultar la ocupación de tres parqueos. Integra vehículos, perfiles ampliados, materias semanales, confirmaciones con QR local, recomendación de parqueo, alertas de seguridad, cuenta regresiva, indicadores mensuales, administración propia, reportes y auditoría. La interfaz usa una barra lateral Material/Metro morada; en móvil se abre con el botón Menú. El login permanece sin barra de navegación.
 
-La [entrega académica](docs/entrega/README.md) reúne informe, manuales, casos de prueba, trazabilidad, métricas, defectos y guion de defensa. Documenta el código `32b9720`: 270 pruebas Python, ocho JavaScript y 93,26 % de cobertura de líneas de aplicación, excluyendo el código de las pruebas. Los pendientes de prueba cruzada, revisión por pares y evidencia de Sprints permanecen identificados.
+La [entrega académica](docs/entrega/README.md) reúne informe, manuales, casos de prueba, trazabilidad, métricas, defectos y guion de defensa. Documenta el código `32b9720`: 270 pruebas Python, ocho JavaScript y 93,26 % de cobertura de líneas de aplicación, excluyendo el código de las pruebas. La conformidad general del equipo se documenta en la constancia de revisión. Los pendientes de prueba cruzada y evidencia de Sprints permanecen identificados.
 
 ## Requisitos y ejecución
 
