@@ -2,6 +2,8 @@
 
 Monolito Django para reservar espacios dentro del horario de clases, registrar ingresos y salidas y consultar la ocupación de tres parqueos. Integra vehículos, perfiles ampliados, materias semanales, confirmaciones con QR local, recomendación de parqueo, alertas de seguridad, cuenta regresiva, indicadores mensuales, administración propia, reportes y auditoría. La interfaz usa una barra lateral Material/Metro morada; en móvil se abre con el botón Menú. El login permanece sin barra de navegación.
 
+La [entrega académica](docs/entrega/README.md) reúne informe, manuales, casos de prueba, trazabilidad, métricas, defectos y guion de defensa. Documenta el código `32b9720`: 270 pruebas Python, ocho JavaScript y 93,26 % de cobertura de líneas de aplicación, excluyendo el código de las pruebas. Los pendientes de prueba cruzada, revisión por pares y evidencia de Sprints permanecen identificados.
+
 ## Requisitos y ejecución
 
 Python 3.12, 3.13 o 3.14, Git y un navegador. La base predeterminada es SQLite, que no requiere instalar nada adicional. Para trabajar con Microsoft SQL Server, el motor objetivo, consulta [Docker Compose y SQL Server](#docker-compose-y-sql-server). El workflow **Instalación limpia** repite estos pasos en Windows, macOS y Linux con las tres versiones de Python en cada cambio.
@@ -272,6 +274,13 @@ Vuelve a ejecutar `seed_demo` en el entorno demo para agregar roles, asignacione
 | HU-06 | Tolerancia configurable, procesador periódico, estado Vencida, QR inválido y auditoría | Revisión de aceptación y operación del procesador en despliegue |
 | HU-07 | Historial filtrado, permisos, CSV/Excel y medición local <5 s | Validación en infraestructura institucional |
 | HU-08 | Consola local, cola persistente, sincronización automática, UUID único y conflictos visibles | Prueba de aceptación con los dispositivos del equipo |
+| HU-09 | Administración propia de usuarios, roles, asignaciones y activación | Revisión de aceptación del equipo |
+| HU-10 | Exportación XLSX filtrada, fechas nativas y texto protegido frente a fórmulas | Revisión de aceptación del equipo |
+| HU-11 | Inicio futuro hasta 48 horas; borde exacto y exceso mínimo probados | Revisión de aceptación del equipo |
+| HU-12 | Correo institucional con dominio exacto y rechazo de identificador corto | Integración institucional fuera del alcance |
+| HU-13 | Clave temporal, revocación de sesiones y cambio obligatorio | Revisión de aceptación del equipo |
+| HU-14 | Confirmación pública con estado y datos mínimos | Prueba del QR desde un host alcanzable por el dispositivo |
+| TT-03 | Sidebar Material/Metro por permisos y menú móvil | Revisión visual del equipo |
 
 No incluye integración con horarios institucionales, hardware de acceso ni despliegue productivo. [Las mediciones locales](docs/validacion-acceso.md) documentan su alcance; no garantizan tiempos en otra infraestructura. Las reservas, los parqueos, las materias recurrentes, los vehículos y los eventos son de solo lectura en el admin de Django; las operaciones normales se realizan en las pantallas propias con sus servicios y auditoría.
 

@@ -1,0 +1,809 @@
+[
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-01\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Prueba grupal del prototipo (informe final, sección 12).\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-01 |\n| Módulo afectado | Disponibilidad |\n| Severidad | Alta |\n| Prioridad | Alta |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nEl panel de disponibilidad usaba totales manuales en lugar de reservas reales.\n\n### Pasos para reproducir\n1. Crear y cancelar reservas en un parqueo.\n2. Registrar un ingreso y una salida.\n3. Consultar el panel de ocupación.\n\n### Resultado esperado\nLa ocupación refleja reservas comprometidas e ingresos reales, y se libera al cancelar o registrar salida.\n\n### Resultado obtenido\nLos totales provenían de valores cargados manualmente y no cambiaban con las operaciones.\n\n### Corrección\nCálculo centralizado en `parking/capacity.py` y `parking/queries.py`, distinguiendo cupo comprometido de vehículo dentro.\n\n### Evidencia\nPor confirmar con Steven (indicar PR y commit).\n\n### Resultado de reprueba\nAprobada: pruebas de capacidad, ocupación física y concurrencia del último cupo (`test_concurrency.py`, CP-03, CP-06).\n",
+    "closedAt": "2026-12-07T06:06:24Z",
+    "createdAt": "2026-12-07T06:05:57Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rczaw",
+        "name": "módulo: disponibilidad",
+        "description": "App de Django de ocupación por parqueo",
+        "color": "F9D0C4"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtA2A",
+        "name": "severidad: alta",
+        "description": "Afecta integridad, seguridad o un flujo crítico",
+        "color": "b60205"
+      }
+    ],
+    "number": 26,
+    "state": "CLOSED",
+    "title": "[DEF-01] El panel de disponibilidad usaba totales manuales en lugar de reservas reales",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/26"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-02\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Prueba grupal del prototipo (informe final, sección 12).\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-02 |\n| Módulo afectado | Seguridad / control de acceso |\n| Severidad | Alta |\n| Prioridad | Alta |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nLas reservas e ingresos no aparecían en el panel del oficial asignado.\n\n### Pasos para reproducir\n1. Asignar un oficial a un parqueo.\n2. Crear una reserva en ese parqueo y validar su ingreso.\n3. Entrar como el oficial y abrir el panel de control de acceso.\n\n### Resultado esperado\nEl oficial ve las reservas e ingresos de sus parqueos asignados.\n\n### Resultado obtenido\nEl panel no mostraba las reservas ni los ingresos del parqueo asignado.\n\n### Corrección\nConsulta filtrada por asignaciones de seguridad y por estado de la reserva.\n\n### Evidencia\nPor confirmar con Steven (indicar PR y commit).\n\n### Resultado de reprueba\nAprobada: pruebas de roles y asignaciones (CP-04, CP-05).\n",
+    "closedAt": "2026-12-07T06:08:48Z",
+    "createdAt": "2026-12-07T06:08:36Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rczGA",
+        "name": "módulo: acceso",
+        "description": "App de Django de ingresos y salidas",
+        "color": "FEF2C0"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtA2A",
+        "name": "severidad: alta",
+        "description": "Afecta integridad, seguridad o un flujo crítico",
+        "color": "b60205"
+      }
+    ],
+    "number": 27,
+    "state": "CLOSED",
+    "title": "[DEF-02] Las reservas e ingresos no aparecían en el panel del oficial asignado",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/27"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-03\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Prueba grupal del prototipo (informe final, sección 12).\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-03 |\n| Módulo afectado | Reportes |\n| Severidad | Media |\n| Prioridad | Media |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nLa exportación del historial a CSV fallaba.\n\n### Pasos para reproducir\n1. Entrar como Administración.\n2. Abrir Reportes y aplicar filtros.\n3. Exportar a CSV.\n\n### Resultado esperado\nSe descarga un CSV con exactamente los registros filtrados.\n\n### Resultado obtenido\nLa exportación presentaba un error y no generaba el archivo.\n\n### Corrección\nRespuesta HTTP descargable con el conjunto filtrado y prueba de contenido.\n\n### Evidencia\nPor confirmar con Steven (indicar PR y commit).\n\n### Resultado de reprueba\nAprobada: pruebas de historial y exportación (CP-08).\n",
+    "closedAt": "2026-12-07T06:09:24Z",
+    "createdAt": "2026-12-07T06:09:21Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcz3A",
+        "name": "módulo: reportes",
+        "description": "App de Django de historiales e incidencias",
+        "color": "D4C5F9"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtUug",
+        "name": "severidad: media",
+        "description": "Afecta un flujo con alternativa o impacto parcial",
+        "color": "fbca04"
+      }
+    ],
+    "number": 28,
+    "state": "CLOSED",
+    "title": "[DEF-03] La exportación del historial a CSV fallaba",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/28"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-04\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Prueba grupal del prototipo (informe final, sección 12).\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-04 |\n| Módulo afectado | Identidad / acceso |\n| Severidad | Alta |\n| Prioridad | Alta |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nLa pantalla de inicio de sesión mostraba credenciales de demostración.\n\n### Pasos para reproducir\n1. Abrir la página de inicio de sesión sin autenticarse.\n\n### Resultado esperado\nLa pantalla no expone usuarios ni contraseñas.\n\n### Resultado obtenido\nSe mostraban credenciales de las cuentas demo.\n\n### Corrección\nSe retiraron las credenciales de la interfaz; `seed_demo` solicita la contraseña al crear cuentas.\n\n### Evidencia\nPor confirmar con Steven (indicar PR y commit).\n\n### Resultado de reprueba\nAprobada: revisión de la plantilla `registration/login.html`.\n",
+    "closedAt": "2026-12-07T06:09:50Z",
+    "createdAt": "2026-12-07T06:09:47Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcyBQ",
+        "name": "módulo: identidad",
+        "description": "App de Django de usuarios, roles y vehículos",
+        "color": "C2E0C6"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtA2A",
+        "name": "severidad: alta",
+        "description": "Afecta integridad, seguridad o un flujo crítico",
+        "color": "b60205"
+      }
+    ],
+    "number": 29,
+    "state": "CLOSED",
+    "title": "[DEF-04] La pantalla de inicio de sesión mostraba credenciales de demostración",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/29"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-05\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Prueba grupal del prototipo (informe final, sección 12).\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-05 |\n| Módulo afectado | Citas / QR |\n| Severidad | Alta |\n| Prioridad | Media |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nEl QR contenía un enlace sin confirmación útil.\n\n### Pasos para reproducir\n1. Crear una reserva válida.\n2. Escanear el QR desde otro dispositivo.\n\n### Resultado esperado\nEl QR abre una confirmación con estado, parqueo, horario y placa parcial, sin datos personales.\n\n### Resultado obtenido\nEl enlace del QR no mostraba una confirmación utilizable.\n\n### Corrección\nQR local generado con Segno y página pública limitada con UUID opaco.\n\n### Evidencia\nPR #12 (QR local) y PR #23 (confirmación pública). Confirmar con Steven.\n\n### Resultado de reprueba\nAprobada: `test_v4_passwords_confirmation.py` (CP-10).\n",
+    "closedAt": "2026-12-07T06:10:40Z",
+    "createdAt": "2026-12-07T06:10:37Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcy1g",
+        "name": "módulo: citas",
+        "description": "App de Django de reservas y reglamento",
+        "color": "BFD4F2"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtA2A",
+        "name": "severidad: alta",
+        "description": "Afecta integridad, seguridad o un flujo crítico",
+        "color": "b60205"
+      }
+    ],
+    "number": 30,
+    "state": "CLOSED",
+    "title": "[DEF-05] El QR contenía un enlace sin confirmación útil",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/30"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-06\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Prueba grupal del prototipo (informe final, sección 12).\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-06 |\n| Módulo afectado | Citas / reservas |\n| Severidad | Alta |\n| Prioridad | Alta |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nLas reglas de anticipación y cancelación eran inconsistentes.\n\n### Pasos para reproducir\n1. Intentar reservar con más de 48 horas de anticipación desde el formulario.\n2. Intentar lo mismo mediante la recomendación de parqueo.\n3. Intentar cancelar justo antes del inicio.\n\n### Resultado esperado\nUna sola regla: máximo 48 horas antes del inicio y cancelación permitida hasta el inicio.\n\n### Resultado obtenido\nFormulario, recomendación y servicio aplicaban límites distintos.\n\n### Corrección\nRegla común en `parking/booking_rules.py` usada por formulario, recomendación y servicio transaccional.\n\n### Evidencia\nPR #14. Confirmar con Steven.\n\n### Resultado de reprueba\nAprobada: `test_excel_email_window.py` (límite de 48 horas, borde exacto).\n",
+    "closedAt": "2026-12-07T06:10:55Z",
+    "createdAt": "2026-12-07T06:10:51Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcy1g",
+        "name": "módulo: citas",
+        "description": "App de Django de reservas y reglamento",
+        "color": "BFD4F2"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtA2A",
+        "name": "severidad: alta",
+        "description": "Afecta integridad, seguridad o un flujo crítico",
+        "color": "b60205"
+      }
+    ],
+    "number": 31,
+    "state": "CLOSED",
+    "title": "[DEF-06] Las reglas de anticipación y cancelación eran inconsistentes",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/31"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-07\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Revisión de calidad (informe final, sección 12).\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-07 |\n| Módulo afectado | Identidad / cuentas |\n| Severidad | Media |\n| Prioridad | Media |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nAdministración no podía restablecer claves de usuarios operativos.\n\n### Pasos para reproducir\n1. Entrar como Administración.\n2. Intentar restablecer la contraseña de un estudiante o de Seguridad.\n\n### Resultado esperado\nSe asigna una clave temporal, se cierran las sesiones previas y se exige el cambio.\n\n### Resultado obtenido\nNo existía el flujo de restablecimiento.\n\n### Corrección\nClave temporal validada por Django, revocación de sesiones y cambio obligatorio.\n\n### Evidencia\nPR #23.\n\n### Resultado de reprueba\nAprobada: `test_v4_passwords_confirmation.py` (CP-09).\n",
+    "closedAt": "2026-12-07T06:11:14Z",
+    "createdAt": "2026-12-07T06:11:10Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcyBQ",
+        "name": "módulo: identidad",
+        "description": "App de Django de usuarios, roles y vehículos",
+        "color": "C2E0C6"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtUug",
+        "name": "severidad: media",
+        "description": "Afecta un flujo con alternativa o impacto parcial",
+        "color": "fbca04"
+      }
+    ],
+    "number": 32,
+    "state": "CLOSED",
+    "title": "[DEF-07] Administración no podía restablecer claves de usuarios operativos",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/32"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-08\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Revisión funcional del 26/11/2026 (`docs/revision-funcional.md`).\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-08 |\n| Módulo afectado | Control de acceso / sin conexión |\n| Severidad | Alta |\n| Prioridad | Alta |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nUna salida en línea podía quedar antes del ingreso con el reloj del dispositivo adelantado.\n\n### Pasos para reproducir\n1. Registrar un ingreso sin conexión desde un dispositivo con el reloj adelantado.\n2. Sincronizar la cola.\n3. Registrar la salida en línea antes de la hora registrada del ingreso.\n\n### Resultado esperado\nSe rechaza la salida hasta alcanzar la hora registrada del ingreso.\n\n### Resultado obtenido\nLa salida se aceptaba con una hora anterior al ingreso; la validación solo se aplicaba si el cliente enviaba la hora.\n\n### Corrección\n`ReservationService` calcula `exited_at` también en línea y compara contra `entered_at` antes de guardar.\n\n### Evidencia\nPR #25 (commits 56ec402 y e17c98f). La nueva validación hizo fallar el CI de la rama (ejecuciones #23 y #24) porque una prueba existente simulaba una salida con hora anterior al ingreso; se ajustó esa prueba en e17c98f y las ejecuciones #25 a #27 aprobaron.\n\n### Resultado de reprueba\nAprobada: `test_online_exit_cannot_precede_a_clock_skewed_offline_entry`.\n",
+    "closedAt": "2026-12-07T06:11:33Z",
+    "createdAt": "2026-12-07T06:11:30Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rczGA",
+        "name": "módulo: acceso",
+        "description": "App de Django de ingresos y salidas",
+        "color": "FEF2C0"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtA2A",
+        "name": "severidad: alta",
+        "description": "Afecta integridad, seguridad o un flujo crítico",
+        "color": "b60205"
+      }
+    ],
+    "number": 33,
+    "state": "CLOSED",
+    "title": "[DEF-08] Una salida en línea podía quedar antes del ingreso con el reloj del dispositivo adelantado",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/33"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-09\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Revisión funcional del 26/11/2026.\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-09 |\n| Módulo afectado | Citas |\n| Severidad | Media |\n| Prioridad | Media |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nSe ofrecía cancelar una cita que ya había comenzado.\n\n### Pasos para reproducir\n1. Crear una reserva y esperar a que inicie.\n2. Abrir el dashboard o el detalle de la reserva.\n\n### Resultado esperado\nLa opción Cancelar solo aparece antes del inicio.\n\n### Resultado obtenido\nLa interfaz seguía mostrando Cancelar después del inicio (el servidor sí lo rechazaba).\n\n### Corrección\nDashboard y detalle aplican la misma ventana que el servicio.\n\n### Evidencia\nPR #24 (commit 27c7e56).\n\n### Resultado de reprueba\nAprobada: `test_actions_follow_the_same_window_as_the_service`.\n",
+    "closedAt": "2026-12-07T06:11:57Z",
+    "createdAt": "2026-12-07T06:11:54Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcy1g",
+        "name": "módulo: citas",
+        "description": "App de Django de reservas y reglamento",
+        "color": "BFD4F2"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtUug",
+        "name": "severidad: media",
+        "description": "Afecta un flujo con alternativa o impacto parcial",
+        "color": "fbca04"
+      }
+    ],
+    "number": 34,
+    "state": "CLOSED",
+    "title": "[DEF-09] Se ofrecía cancelar una cita que ya había comenzado",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/34"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-10\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Revisión funcional del 26/11/2026.\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-10 |\n| Módulo afectado | Control de acceso |\n| Severidad | Media |\n| Prioridad | Media |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nLa consola ofrecía Ingreso para citas futuras o fuera de tolerancia.\n\n### Pasos para reproducir\n1. Entrar como oficial.\n2. Buscar una reserva futura o con el plazo de llegada vencido.\n\n### Resultado esperado\nLa consola indica desde cuándo se permite ingresar o muestra Plazo vencido.\n\n### Resultado obtenido\nSe ofrecía el botón Ingreso aunque el servidor lo rechazaría.\n\n### Corrección\nLa consola usa la misma ventana de acción que el servicio; Salida sigue disponible si el vehículo está dentro.\n\n### Evidencia\nPR #24 (commit 27c7e56).\n\n### Resultado de reprueba\nAprobada: `test_actions_follow_the_same_window_as_the_service`.\n",
+    "closedAt": "2026-12-07T06:12:11Z",
+    "createdAt": "2026-12-07T06:12:07Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rczGA",
+        "name": "módulo: acceso",
+        "description": "App de Django de ingresos y salidas",
+        "color": "FEF2C0"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtUug",
+        "name": "severidad: media",
+        "description": "Afecta un flujo con alternativa o impacto parcial",
+        "color": "fbca04"
+      }
+    ],
+    "number": 35,
+    "state": "CLOSED",
+    "title": "[DEF-10] La consola ofrecía Ingreso para citas futuras o fuera de tolerancia",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/35"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-11\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Revisión funcional del 26/11/2026.\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-11 |\n| Módulo afectado | Citas |\n| Severidad | Baja |\n| Prioridad | Media |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nPróxima reserva podía mostrar una cita fuera de tolerancia aún no procesada.\n\n### Pasos para reproducir\n1. Tener una cita vencida que el procesador de ausencias aún no ha marcado.\n2. Tener otra cita vigente posterior.\n3. Abrir el dashboard del estudiante.\n\n### Resultado esperado\nSe muestra la siguiente cita vigente.\n\n### Resultado obtenido\nSe mostraba la cita ya fuera de tolerancia.\n\n### Corrección\nLa consulta descarta registros fuera de tolerancia pendientes del procesador.\n\n### Evidencia\nPR #24 (commit 27c7e56).\n\n### Resultado de reprueba\nAprobada: `test_next_reservation_skips_unprocessed_no_show`.\n",
+    "closedAt": "2026-12-07T06:12:27Z",
+    "createdAt": "2026-12-07T06:12:22Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcy1g",
+        "name": "módulo: citas",
+        "description": "App de Django de reservas y reglamento",
+        "color": "BFD4F2"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtfFg",
+        "name": "severidad: baja",
+        "description": "Impacto menor o de rendimiento",
+        "color": "0e8a16"
+      }
+    ],
+    "number": 36,
+    "state": "CLOSED",
+    "title": "[DEF-11] Próxima reserva podía mostrar una cita fuera de tolerancia aún no procesada",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/36"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-12\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Revisión funcional del 26/11/2026.\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-12 |\n| Módulo afectado | Modo sin conexión |\n| Severidad | Alta |\n| Prioridad | Alta |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nLa cola local podía devolver la salida antes que el ingreso al recargar.\n\n### Pasos para reproducir\n1. Registrar sin conexión un ingreso y luego su salida.\n2. Recargar la consola antes de sincronizar.\n\n### Resultado esperado\nLa cola y la vista provisional se ordenan por hora; ante empate, el ingreso precede a la salida.\n\n### Resultado obtenido\nIndexedDB devolvía los registros por UUID y la salida podía quedar antes del ingreso.\n\n### Corrección\nOrdenamiento por hora con desempate ingreso/salida en `offline.js` y `offline-store.js`.\n\n### Evidencia\nPR #24 (commit 27c7e56).\n\n### Resultado de reprueba\nAprobada: pruebas Node de orden de IndexedDB y empate temporal (`scripts/offline-sync.test.cjs`).\n",
+    "closedAt": "2026-12-07T06:12:42Z",
+    "createdAt": "2026-12-07T06:12:39Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rczGA",
+        "name": "módulo: acceso",
+        "description": "App de Django de ingresos y salidas",
+        "color": "FEF2C0"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtA2A",
+        "name": "severidad: alta",
+        "description": "Afecta integridad, seguridad o un flujo crítico",
+        "color": "b60205"
+      }
+    ],
+    "number": 37,
+    "state": "CLOSED",
+    "title": "[DEF-12] La cola local podía devolver la salida antes que el ingreso al recargar",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/37"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-13\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Revisión funcional del 26/11/2026.\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-13 |\n| Módulo afectado | Modo sin conexión / privacidad |\n| Severidad | Alta |\n| Prioridad | Alta |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nUna sesión invalidada dejaba datos visibles en la consola local.\n\n### Pasos para reproducir\n1. Preparar la consola sin conexión como oficial.\n2. Invalidar la sesión (restablecer clave o desactivar la cuenta).\n3. Volver a la consola.\n\n### Resultado esperado\nUn 403 limpia la copia local de citas y la pantalla; se conservan los movimientos de la cuenta.\n\n### Resultado obtenido\nLa consola seguía mostrando datos de citas tras perder la autorización.\n\n### Corrección\nManejo del 403 en el cliente y aviso de cierre de sesión a las demás pestañas.\n\n### Evidencia\nPR #24 (commit 27c7e56).\n\n### Resultado de reprueba\nAprobada: recorrido de navegador `scripts/check_offline_browser.py`.\n",
+    "closedAt": "2026-12-07T06:13:02Z",
+    "createdAt": "2026-12-07T06:12:58Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rczGA",
+        "name": "módulo: acceso",
+        "description": "App de Django de ingresos y salidas",
+        "color": "FEF2C0"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtA2A",
+        "name": "severidad: alta",
+        "description": "Afecta integridad, seguridad o un flujo crítico",
+        "color": "b60205"
+      }
+    ],
+    "number": 38,
+    "state": "CLOSED",
+    "title": "[DEF-13] Una sesión invalidada dejaba datos visibles en la consola local",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/38"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-14\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Revisión funcional del 26/11/2026.\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-14 |\n| Módulo afectado | Modo sin conexión / seguridad |\n| Severidad | Alta |\n| Prioridad | Alta |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nLa cuenta podía cambiar entre preparar y enviar una cola sin conexión.\n\n### Pasos para reproducir\n1. Preparar movimientos sin conexión con una cuenta.\n2. Cerrar sesión e iniciar con otra cuenta.\n3. Sincronizar la cola.\n\n### Resultado esperado\nEl servidor rechaza con 403 una cola que pertenece a otra cuenta.\n\n### Resultado obtenido\nLa cola podía atribuirse a la cuenta activa al momento de sincronizar.\n\n### Corrección\nEl cliente conserva la identidad del registro y el servidor verifica que coincida con la sesión.\n\n### Evidencia\nPR #24 (commit 27c7e56).\n\n### Resultado de reprueba\nAprobada: `test_queue_cannot_be_synced_under_a_different_account`.\n",
+    "closedAt": "2026-12-07T06:13:26Z",
+    "createdAt": "2026-12-07T06:13:23Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcyBQ",
+        "name": "módulo: identidad",
+        "description": "App de Django de usuarios, roles y vehículos",
+        "color": "C2E0C6"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtA2A",
+        "name": "severidad: alta",
+        "description": "Afecta integridad, seguridad o un flujo crítico",
+        "color": "b60205"
+      }
+    ],
+    "number": 39,
+    "state": "CLOSED",
+    "title": "[DEF-14] La cuenta podía cambiar entre preparar y enviar una cola sin conexión",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/39"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-15\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Revisión funcional del 26/11/2026.\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-15 |\n| Módulo afectado | Capacidad / ingresos excepcionales |\n| Severidad | Media |\n| Prioridad | Media |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nUn ingreso excepcional podía retener el cupo de una inasistencia no procesada.\n\n### Pasos para reproducir\n1. Dejar vencer una reserva sin que corra el procesador de ausencias.\n2. Registrar un ingreso excepcional en el mismo parqueo sin otro cupo libre.\n\n### Resultado esperado\nLa inasistencia se libera antes de comprobar el cupo, igual que en las reservas normales.\n\n### Resultado obtenido\nEl cupo seguía ocupado por la reserva vencida y el ingreso se rechazaba.\n\n### Corrección\nEl ingreso excepcional aplica la misma liberación de ausencias antes de comprobar cupos.\n\n### Evidencia\nPR #24 (commit 27c7e56).\n\n### Resultado de reprueba\nAprobada: `test_exception_releases_no_show_without_waiting_for_worker`.\n",
+    "closedAt": "2026-12-07T06:13:45Z",
+    "createdAt": "2026-12-07T06:13:41Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rczaw",
+        "name": "módulo: disponibilidad",
+        "description": "App de Django de ocupación por parqueo",
+        "color": "F9D0C4"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtUug",
+        "name": "severidad: media",
+        "description": "Afecta un flujo con alternativa o impacto parcial",
+        "color": "fbca04"
+      }
+    ],
+    "number": 40,
+    "state": "CLOSED",
+    "title": "[DEF-15] Un ingreso excepcional podía retener el cupo de una inasistencia no procesada",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/40"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-16\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Revisión funcional del 26/11/2026.\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-16 |\n| Módulo afectado | Modo sin conexión |\n| Severidad | Media |\n| Prioridad | Media |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nUn ingreso capturado a tiempo y sincronizado tarde conservaba la marca de vencido.\n\n### Pasos para reproducir\n1. Registrar sin conexión un ingreso dentro de la tolerancia.\n2. Sincronizar después de que el procesador marcara la reserva como vencida.\n\n### Resultado esperado\nLa conciliación limpia `expired_at` y conserva los eventos de auditoría.\n\n### Resultado obtenido\nLa reserva quedaba con `expired_at` aunque el ingreso se aceptó.\n\n### Corrección\nSe limpia la marca al aceptar la conciliación.\n\n### Evidencia\nPR #24 (commit 27c7e56).\n\n### Resultado de reprueba\nAprobada: `test_offline_delayed_sync_after_expiry`.\n",
+    "closedAt": "2026-12-07T06:14:37Z",
+    "createdAt": "2026-12-07T06:14:34Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rczGA",
+        "name": "módulo: acceso",
+        "description": "App de Django de ingresos y salidas",
+        "color": "FEF2C0"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtUug",
+        "name": "severidad: media",
+        "description": "Afecta un flujo con alternativa o impacto parcial",
+        "color": "fbca04"
+      }
+    ],
+    "number": 41,
+    "state": "CLOSED",
+    "title": "[DEF-16] Un ingreso capturado a tiempo y sincronizado tarde conservaba la marca de vencido",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/41"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-17\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Revisión funcional del 26/11/2026.\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-17 |\n| Módulo afectado | Administración / reglamento |\n| Severidad | Media |\n| Prioridad | Media |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nEl reglamento aceptaba una tolerancia de llegada de cero minutos.\n\n### Pasos para reproducir\n1. Entrar como Administración.\n2. Abrir Reglamento y guardar tolerancia 0.\n3. Crear una reserva e intentar el ingreso.\n\n### Resultado esperado\nEl formulario y el servicio exigen al menos un minuto.\n\n### Resultado obtenido\nSe aceptaba 0, lo que hacía prácticamente imposible llegar dentro del plazo.\n\n### Corrección\nValidación mínima de un minuto en formulario, servicio y migración 0007.\n\n### Evidencia\nPR #24 (commit 27c7e56).\n\n### Resultado de reprueba\nAprobada: `test_zero_tolerance_does_not_make_arrival_impossible`.\n",
+    "closedAt": "2026-12-07T06:14:53Z",
+    "createdAt": "2026-12-07T06:14:49Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcy1g",
+        "name": "módulo: citas",
+        "description": "App de Django de reservas y reglamento",
+        "color": "BFD4F2"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtUug",
+        "name": "severidad: media",
+        "description": "Afecta un flujo con alternativa o impacto parcial",
+        "color": "fbca04"
+      }
+    ],
+    "number": 42,
+    "state": "CLOSED",
+    "title": "[DEF-17] El reglamento aceptaba una tolerancia de llegada de cero minutos",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/42"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-18\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Revisión funcional del 26/11/2026.\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-18 |\n| Módulo afectado | Modo sin conexión / API |\n| Severidad | Baja |\n| Prioridad | Media |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nLa sincronización devolvía error de servidor ante datos mal formados.\n\n### Pasos para reproducir\n1. Enviar al endpoint de sincronización un registro con campos inválidos o incompletos.\n\n### Resultado esperado\nEl servidor responde 400 indicando un error del cliente.\n\n### Resultado obtenido\nLa solicitud no se trataba como error del cliente.\n\n### Corrección\nValidación del payload con respuesta 400.\n\n### Evidencia\nPR #24 (commit 27c7e56).\n\n### Resultado de reprueba\nAprobada: `test_malformed_offline_record_is_a_client_error`.\n",
+    "closedAt": "2026-12-07T06:15:13Z",
+    "createdAt": "2026-12-07T06:15:09Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rczGA",
+        "name": "módulo: acceso",
+        "description": "App de Django de ingresos y salidas",
+        "color": "FEF2C0"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtfFg",
+        "name": "severidad: baja",
+        "description": "Impacto menor o de rendimiento",
+        "color": "0e8a16"
+      }
+    ],
+    "number": 43,
+    "state": "CLOSED",
+    "title": "[DEF-18] La sincronización devolvía error de servidor ante datos mal formados",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/43"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOBoXujg",
+        "login": "Hilvvy",
+        "name": "",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-19\n\n> Registro formal posterior a la corrección. Origen del hallazgo: Revisión funcional del 26/11/2026.\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-19 |\n| Módulo afectado | Auditoría / rendimiento |\n| Severidad | Baja |\n| Prioridad | Baja |\n| Responsable | @Hilvvy (Steven Josue Chinchilla Delgado) |\n| Estado | Cerrado tras reprueba |\n\n### Descripción\nEl historial de auditoría repetía consultas por cada evento.\n\n### Pasos para reproducir\n1. Generar varios eventos de auditoría.\n2. Abrir la pantalla de Auditoría.\n\n### Resultado esperado\nLa pantalla carga cuentas y parqueos relacionados en un número fijo de consultas.\n\n### Resultado obtenido\nSe consultaba aparte la cuenta afectada por cada evento (patrón N+1).\n\n### Corrección\nPrecarga de relaciones de cuentas y parqueos.\n\n### Evidencia\nPR #24 (commit 27c7e56).\n\n### Resultado de reprueba\nAprobada por revisión de código; sin prueba automatizada específica.\n",
+    "closedAt": "2026-12-07T06:15:30Z",
+    "createdAt": "2026-12-07T06:15:26Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcz3A",
+        "name": "módulo: reportes",
+        "description": "App de Django de historiales e incidencias",
+        "color": "D4C5F9"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtfFg",
+        "name": "severidad: baja",
+        "description": "Impacto menor o de rendimiento",
+        "color": "0e8a16"
+      }
+    ],
+    "number": 44,
+    "state": "CLOSED",
+    "title": "[DEF-19] El historial de auditoría repetía consultas por cada evento",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/44"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOB1zJ0Q",
+        "login": "iZen308",
+        "name": "Ricardo Sáenz",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-20\n\n> Detectado por el nuevo workflow **SQL Server y Docker** al ejecutar el sistema sobre SQL Server 2022 (PR #60).\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-20 |\n| Módulo afectado | Persistencia / perfiles |\n| Severidad | Alta |\n| Prioridad | Alta |\n| Responsable | @iZen308 (Ricardo Sáenz) |\n| Estado | Corregido en el PR #60; se cierra al fusionarlo |\n\n### Descripción\nLa restricción `unique_nonempty_national_id` usaba la condición `~Q(national_id=\"\")`. SQL Server no admite `NOT` en los índices filtrados, por lo que la migración 0003 no se podía aplicar y el sistema no arrancaba sobre SQL Server.\n\n### Pasos para reproducir\n1. Configurar `PARKING_DB_ENGINE=sqlserver` contra SQL Server 2022.\n2. Ejecutar `python manage.py migrate` sobre una base vacía.\n\n### Resultado esperado\nTodas las migraciones se aplican en SQL Server igual que en SQLite.\n\n### Resultado obtenido\n`parking.0003` falla con `Incorrect syntax near the keyword 'NOT'`.\n\n### Corrección\nLa condición pasa a `Q(national_id__gt=\"\")` en el modelo y en la migración 0003; excluye las cédulas vacías de forma equivalente en ambos motores.\n\n### Evidencia\nCommit a537b4f del PR #60. Ejecución fallida del CI antes de la corrección: trabajo *Docker Compose levanta el sistema completo* del commit 06a8f06.\n\n### Resultado de reprueba\nAprobada: migraciones completas en SQL Server y `test_portability.py` (4 pruebas) en ambos motores. Ejecución en verde: https://github.com/Hilvvy/gestion-parqueos/actions/runs/47766686202\n",
+    "closedAt": "2026-12-09T03:20:17Z",
+    "createdAt": "2026-12-07T06:51:15Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcyBQ",
+        "name": "módulo: identidad",
+        "description": "App de Django de usuarios, roles y vehículos",
+        "color": "C2E0C6"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtA2A",
+        "name": "severidad: alta",
+        "description": "Afecta integridad, seguridad o un flujo crítico",
+        "color": "b60205"
+      }
+    ],
+    "number": 61,
+    "state": "CLOSED",
+    "title": "[DEF-20] La migración 0003 fallaba en SQL Server por una restricción con NOT",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/61"
+  },
+  {
+    "assignees": [
+      {
+        "id": "U_kgDOB1zJ0Q",
+        "login": "iZen308",
+        "name": "Ricardo Sáenz",
+        "databaseId": 0
+      }
+    ],
+    "body": "## Registro de defecto DEF-21\n\n> Detectado por el nuevo workflow **SQL Server y Docker** al ejecutar el sistema sobre SQL Server 2022 (PR #60).\n\n| Campo | Detalle |\n| --- | --- |\n| Identificador | DEF-21 |\n| Módulo afectado | Procesador de ausencias |\n| Severidad | Media |\n| Prioridad | Media |\n| Responsable | @iZen308 (Ricardo Sáenz) |\n| Estado | Corregido en el PR #60; se cierra al fusionarlo |\n\n### Descripción\nEl comando `process_no_shows` llamaba a `close_old_connections()` después de cada pasada aunque se ejecutara dentro de una transacción del invocador. Django cerraba esa conexión y la siguiente consulta fallaba. En SQLite no se notaba porque la base de pruebas en memoria nunca se cierra.\n\n### Pasos para reproducir\n1. Abrir una transacción (por ejemplo, la de una prueba con base de datos).\n2. Ejecutar `call_command(\"process_no_shows\")` dentro de ella.\n3. Consultar la base después del comando.\n\n### Resultado esperado\nLa transacción del invocador sigue disponible después del comando.\n\n### Resultado obtenido\n`ProgrammingError: Attempt to use a closed connection` en SQL Server (`test_expiry_command_without_web_requests`).\n\n### Corrección\nEl comando solo renueva conexiones fuera de un bloque atómico; el modo `--watch` conserva la renovación entre ciclos.\n\n### Evidencia\nCommit 97b5c31 del PR #60. El fallo se reprodujo localmente con una base SQLite en archivo antes de corregirlo.\n\n### Resultado de reprueba\nAprobada: `test_expiry_command_without_web_requests` en SQLite y SQL Server (189/189). Ejecución en verde: https://github.com/Hilvvy/gestion-parqueos/actions/runs/47766686202\n",
+    "closedAt": "2026-12-09T03:20:17Z",
+    "createdAt": "2026-12-07T06:51:23Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcy1g",
+        "name": "módulo: citas",
+        "description": "App de Django de reservas y reglamento",
+        "color": "BFD4F2"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtUug",
+        "name": "severidad: media",
+        "description": "Afecta un flujo con alternativa o impacto parcial",
+        "color": "fbca04"
+      }
+    ],
+    "number": 62,
+    "state": "CLOSED",
+    "title": "[DEF-21] process_no_shows cerraba la conexión de una transacción abierta",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/62"
+  },
+  {
+    "assignees": [],
+    "body": "## Descripción\n`seed_demo` modificaba la contraseña de `temporal` y desactivaba `exalumno` cuando ya existían pero nunca habían iniciado sesión. El comando prometía conservar las cuentas existentes. Una clave débil también podía dejar una carga parcial.\n\n## Reproducción\n1. Crear las cuentas `temporal` y `exalumno` con una clave propia, sin iniciar sesión.\n2. Ejecutar `seed_demo` con otra contraseña.\n3. Verificar hash, estado y correo mostrado en el resumen.\n\n## Esperado\nConservar la clave y el estado de cuentas existentes, mostrar su correo real y revertir la carga completa ante una contraseña inválida.\n\n## Corrección y reprueba\nPR #65: distingue cuentas creadas durante la ejecución, valida contraseñas nuevas y hace atómica la carga. Pruebas `test_existing_special_accounts_keep_password_email_and_active_state` y `test_invalid_demo_password_leaves_database_unchanged` aprobadas localmente dentro de la suite de 270 casos.\n\nSeveridad y prioridad: media. Responsable de integración: @Hilvvy. Se cierra al fusionar la corrección.\n",
+    "closedAt": "2026-12-10T07:27:41Z",
+    "createdAt": "2026-12-10T07:22:40Z",
+    "labels": [
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcxXg",
+        "name": "defecto",
+        "description": "Error detectado en pruebas o revisión",
+        "color": "D73A4A"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAAC_rcyBQ",
+        "name": "módulo: identidad",
+        "description": "App de Django de usuarios, roles y vehículos",
+        "color": "C2E0C6"
+      },
+      {
+        "id": "LA_kwDOVKYVhM8AAAADHRtUug",
+        "name": "severidad: media",
+        "description": "Afecta un flujo con alternativa o impacto parcial",
+        "color": "fbca04"
+      }
+    ],
+    "number": 66,
+    "state": "CLOSED",
+    "title": "[DEF-22] La semilla modificaba cuentas existentes que nunca habían ingresado",
+    "url": "https://github.com/Hilvvy/gestion-parqueos/issues/66"
+  }
+]
