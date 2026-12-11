@@ -1,0 +1,917 @@
+{
+  "consulta_local": "2026-12-10T23:27:39.537350-06:00",
+  "codigo_producto_evaluado": "32b9720",
+  "ultimo_commit_documental_del_conjunto": "b3aea2c",
+  "zona_horaria": "Costa Rica, UTC-06:00",
+  "issues": [
+    {
+      "numero": 1,
+      "titulo": "[TT-01] Configurar repositorio, Docker Compose y GitHub Actions",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/1",
+      "creacion_utc": "2026-10-28T02:33:28Z",
+      "cierre_api_utc": "2026-12-09T03:20:16Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [
+        "iZen308"
+      ],
+      "hito_actual": {
+        "number": 1,
+        "title": "Primer entregable",
+        "description": "Propuesta inicial, acta constitutiva, EDT, backlog, arquitectura y estándares",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-12-09T03:20:16Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "[TT-02] Documentar la arquitectura y los ADR iniciales",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/2",
+      "creacion_utc": "2026-10-28T02:33:39Z",
+      "cierre_api_utc": "2026-12-09T03:20:16Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [
+        "iZen308"
+      ],
+      "hito_actual": {
+        "number": 2,
+        "title": "Segundo entregable",
+        "description": "Diseño detallado y documentación técnica",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-12-09T03:20:17Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo": "[HU-01] Como usuario, quiero solicitar una cita dentro de mi horario de clases",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/3",
+      "creacion_utc": "2026-10-28T02:33:51Z",
+      "cierre_api_utc": "2026-11-13T04:47:03Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [],
+      "hito_actual": {
+        "number": 3,
+        "title": "Entrega final",
+        "description": "Prototipo funcional, pruebas, documentación final y defensa técnica",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-11-13T04:47:03Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo": "[HU-02] Como sistema, quiero impedir que se asignen más espacios que la capacidad",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/4",
+      "creacion_utc": "2026-10-28T02:33:59Z",
+      "cierre_api_utc": "2026-11-13T04:47:07Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [],
+      "hito_actual": {
+        "number": 3,
+        "title": "Entrega final",
+        "description": "Prototipo funcional, pruebas, documentación final y defensa técnica",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-11-13T04:47:08Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo": "[HU-03] Como funcionario, quiero autorizar citas para visitantes",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/5",
+      "creacion_utc": "2026-10-28T02:34:08Z",
+      "cierre_api_utc": "2026-11-13T05:24:18Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [],
+      "hito_actual": {
+        "number": 3,
+        "title": "Entrega final",
+        "description": "Prototipo funcional, pruebas, documentación final y defensa técnica",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-11-13T05:24:19Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo": "[HU-04] Como oficial, quiero validar un ingreso con código QR o placa",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/6",
+      "creacion_utc": "2026-10-28T02:34:19Z",
+      "cierre_api_utc": "2026-11-13T05:24:19Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [],
+      "hito_actual": {
+        "number": 3,
+        "title": "Entrega final",
+        "description": "Prototipo funcional, pruebas, documentación final y defensa técnica",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-11-13T05:24:21Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo": "[HU-05] Como oficial, quiero ver la ocupación de los tres parqueos en tiempo real",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/7",
+      "creacion_utc": "2026-10-28T02:34:29Z",
+      "cierre_api_utc": "2026-11-13T04:47:13Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [],
+      "hito_actual": {
+        "number": 3,
+        "title": "Entrega final",
+        "description": "Prototipo funcional, pruebas, documentación final y defensa técnica",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-11-13T04:47:13Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "titulo": "[HU-06] Como administración, quiero que se liberen las citas no utilizadas",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/8",
+      "creacion_utc": "2026-10-28T02:34:40Z",
+      "cierre_api_utc": "2026-11-13T04:47:17Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [],
+      "hito_actual": {
+        "number": 3,
+        "title": "Entrega final",
+        "description": "Prototipo funcional, pruebas, documentación final y defensa técnica",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-11-13T04:47:18Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "titulo": "[HU-07] Como autoridad, quiero consultar el historial de ingresos por placa",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/9",
+      "creacion_utc": "2026-10-28T02:34:52Z",
+      "cierre_api_utc": "2026-11-13T05:24:22Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [],
+      "hito_actual": {
+        "number": 3,
+        "title": "Entrega final",
+        "description": "Prototipo funcional, pruebas, documentación final y defensa técnica",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-11-13T05:24:23Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "titulo": "[HU-08] Como oficial, quiero registrar ingresos aunque falle la red",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/10",
+      "creacion_utc": "2026-10-28T02:35:03Z",
+      "cierre_api_utc": "2026-11-13T05:24:24Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [],
+      "hito_actual": {
+        "number": 3,
+        "title": "Entrega final",
+        "description": "Prototipo funcional, pruebas, documentación final y defensa técnica",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-11-13T05:24:25Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    },
+    {
+      "numero": 15,
+      "titulo": "[HU-09] Administrar usuarios desde un panel propio",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/15",
+      "creacion_utc": "2026-11-13T04:47:22Z",
+      "cierre_api_utc": "2026-11-13T04:47:25Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [],
+      "hito_actual": {
+        "number": 3,
+        "title": "Entrega final",
+        "description": "Prototipo funcional, pruebas, documentación final y defensa técnica",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-11-13T04:47:26Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    },
+    {
+      "numero": 16,
+      "titulo": "[HU-10] Exportar el historial filtrado a Excel",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/16",
+      "creacion_utc": "2026-11-13T04:47:29Z",
+      "cierre_api_utc": "2026-11-13T04:47:34Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [],
+      "hito_actual": {
+        "number": 3,
+        "title": "Entrega final",
+        "description": "Prototipo funcional, pruebas, documentación final y defensa técnica",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-11-13T04:47:34Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    },
+    {
+      "numero": 17,
+      "titulo": "[HU-11] Limitar las reservas a 48 horas de anticipación",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/17",
+      "creacion_utc": "2026-11-13T04:47:37Z",
+      "cierre_api_utc": "2026-11-13T04:47:42Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [],
+      "hito_actual": {
+        "number": 3,
+        "title": "Entrega final",
+        "description": "Prototipo funcional, pruebas, documentación final y defensa técnica",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-11-13T04:47:42Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    },
+    {
+      "numero": 18,
+      "titulo": "[HU-12] Ingresar exclusivamente con correo institucional ULACIT",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/18",
+      "creacion_utc": "2026-11-13T04:47:45Z",
+      "cierre_api_utc": "2026-11-13T04:47:49Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [],
+      "hito_actual": {
+        "number": 3,
+        "title": "Entrega final",
+        "description": "Prototipo funcional, pruebas, documentación final y defensa técnica",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-11-13T04:47:49Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    },
+    {
+      "numero": 19,
+      "titulo": "[TT-03] Cambiar la navegación a una sidebar Material Metro",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/19",
+      "creacion_utc": "2026-11-13T04:47:53Z",
+      "cierre_api_utc": "2026-11-13T04:47:57Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [],
+      "hito_actual": {
+        "number": 3,
+        "title": "Entrega final",
+        "description": "Prototipo funcional, pruebas, documentación final y defensa técnica",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-11-13T04:47:57Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    },
+    {
+      "numero": 21,
+      "titulo": "[HU-13] Recuperar acceso con clave temporal y cambio obligatorio",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/21",
+      "creacion_utc": "2026-11-27T00:33:17Z",
+      "cierre_api_utc": "2026-11-27T00:34:42Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [],
+      "hito_actual": {
+        "number": 3,
+        "title": "Entrega final",
+        "description": "Prototipo funcional, pruebas, documentación final y defensa técnica",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-11-27T00:34:44Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    },
+    {
+      "numero": 22,
+      "titulo": "[HU-14] Consultar confirmación pública del QR sin datos personales",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/issues/22",
+      "creacion_utc": "2026-11-27T00:33:20Z",
+      "cierre_api_utc": "2026-11-27T00:34:44Z",
+      "estado": "CLOSED",
+      "asignaciones_actuales": [],
+      "hito_actual": {
+        "number": 3,
+        "title": "Entrega final",
+        "description": "Prototipo funcional, pruebas, documentación final y defensa técnica",
+        "dueOn": null
+      },
+      "eventos_estado": [
+        {
+          "evento": "closed",
+          "fecha_utc": "2026-11-27T00:34:46Z",
+          "cuenta": "Hilvvy"
+        }
+      ]
+    }
+  ],
+  "pr": [
+    {
+      "author": {
+        "id": "U_kgDOBoXujg",
+        "is_bot": false,
+        "login": "Hilvvy",
+        "name": ""
+      },
+      "body": "﻿## Prototipo para retrospectiva\n\nAgrega un monolito Django con SQLite que permite reservar dentro del horario de clases, validar capacidad y traslapes de placa, cancelar citas, registrar ingresos y salidas por un oficial y consultar la ocupación de tres parqueos cada cinco segundos. Incluye autenticación, interfaz adaptable, logo, datos demo, migraciones y guía de ejecución.\n\nLa lógica de negocio se concentra en ReservationService y las vistas coordinan formularios y respuestas HTTP. GitHub Actions ejecuta pytest, Ruff, verificación de formato, chequeos de Django y detección de migraciones pendientes.\n\n## Alcance revisable\n\n- TT-01 (#1): estructura, README y CI. Docker Compose y SQL Server quedan pendientes; el prototipo usa una sola app de dominio.\n- HU-01 (#3): reserva dentro de clases, placa sin traslapes y cancelación antes del inicio. QR pendiente.\n- HU-02 (#4): validación de cupos por intervalos y operación transaccional. Prueba concurrente pendiente.\n- HU-04 (#6): búsqueda por placa, ingreso/salida y auditoría del ingreso. Pendientes QR, tolerancia configurable, excepciones y medición de los 10 segundos.\n- HU-05 (#7): espacios ocupados/libres, actualización sin recarga y hora de última consulta.\n\nEstos elementos pasan a Review para revisar este incremento; los criterios pendientes se mantienen abiertos. Las demás historias y la documentación arquitectónica no forman parte de este PR.\n\n## Validación\n\n- 31 pruebas aprobadas localmente.\n- Ruff y formato correctos.\n- Django sin errores y migraciones al día.\n- Sin base local, entorno virtual ni credenciales de demo versionados.\n\nPara probar: seguir README, ejecutar migrate y seed_demo, y entrar como estudiante u oficial. Los horarios cargados son ficticios y el modo sin conexión no está implementado.\r\n",
+      "closingIssuesReferences": [],
+      "mergedAt": "2026-11-06T08:35:45Z",
+      "number": 11,
+      "title": "Prototipo de reservas, accesos y disponibilidad con pruebas y CI",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/pull/11"
+    },
+    {
+      "author": {
+        "id": "U_kgDOBoXujg",
+        "is_bot": false,
+        "login": "Hilvvy",
+        "name": ""
+      },
+      "body": "﻿## Integración de flujos en el monolito Django\n\nAmplía el prototipo grupal con vehículos propios y retiro con historial, perfil personal, confirmaciones con UUID y QR generado localmente, búsqueda por placa/código, seguridad con asignación por parqueo, reportes filtrados y exportación CSV, y auditoría transaccional. Mantiene la separación de modelos, servicios, consultas, formularios y vistas, y el diseño Material/Metro con acento morado.\n\nLos flujos de la demo del equipo se usan como referencia funcional. Se conservan los tres parqueos y la reserva dentro del horario académico; no se incorporan la anticipación 12–72 horas, las duraciones fijas ni el límite de vehículos por tipo.\n\n## Reglas y datos\n\n- Solo se reserva con vehículo activo propio; se puede reemplazar un vehículo retirado.\n- Ingreso autenticado dentro del horario y tolerancia, con cupo físico y parqueo asignado. Ser staff por sí solo no otorga acceso.\n- Tolerancia configurable con valor inicial demo de 15 minutos; cada reserva conserva su plazo.\n- Procesador periódico de ausencias y rechazo de un ingreso vencido aunque el procesador esté detenido.\n- QR local privado, invalidado por estado/plazo; no utiliza servicios externos ni incluye lector de cámara.\n- Migración conserva reservas anteriores, asigna códigos distintos y plazos, y mantiene sus placas históricas sin inventar propiedad de vehículos.\n- start.ps1 inicia web y procesador; seed_demo conserva contraseñas existentes y agrega administrador/roles demo.\n\n## Validación\n\n- 61 pruebas aprobadas localmente: horarios/cupo, propiedad, permisos, QR, tolerancia, ausencias idempotentes, CSV, auditoría y migración con varias reservas existentes.\n- Prueba concurrente con dos conexiones a un SQLite temporal: una reserva confirmada y otra rechazada por el último cupo.\n- Ruff, formato, chequeos de Django y migraciones al día.\n- Acceso HTTP comprobado con estudiante, oficial y administrador.\n\nRefs #3, #4, #6, #7, #8, #9. Quedan pendientes visitantes, acceso excepcional, operación sin red, Docker/SQL Server y mediciones de rendimiento. Las historias siguen abiertas para revisión de aceptación.\r\n",
+      "closingIssuesReferences": [],
+      "mergedAt": "2026-11-13T03:17:32Z",
+      "number": 12,
+      "title": "Integrar vehículos, QR local, permisos, ausencias y reportes en Django",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/pull/12"
+    },
+    {
+      "author": {
+        "id": "U_kgDOBoXujg",
+        "is_bot": false,
+        "login": "Hilvvy",
+        "name": ""
+      },
+      "body": "﻿## Completar los flujos de la demo en Django\n\nCompleta las funciones pendientes de la demo del equipo dentro del monolito existente y conserva la interfaz Material/Metro morada.\n\n- Recomendación del parqueo con más cupos para la franja; asignación final transaccional y cálculo compartido del máximo simultáneo.\n- Indicadores mensuales con totales, cancelaciones, parqueo más solicitado, hora local de mayor demanda y estados.\n- Alertas de próximos 30 minutos y pendientes de ingreso, actualizadas cada cinco segundos y limitadas a parqueos autorizados.\n- Cuenta regresiva de próxima reserva y plazo de ingreso.\n- Perfil con cédula, nacimiento y carrera; jornada/horario del oficial, año del vehículo y motivo de reserva.\n- Pantallas propias para crear/editar/activar/desactivar usuarios, roles y asignaciones, administrar parqueos y reglamento, con auditoría y controles de permisos.\n- Materias semanales por estudiante o administrador: genera 1–16 semanas de clases y permite retiro con historial, bloqueándolo si hay reservas pendientes. Identifica horarios autodeclarados.\n- Acceso por usuario o correo, rechazo de correos ambiguos, protección de superusuarios, sesiones de inactivos y contraseñas iniciales validadas por Django.\n\nSe mantienen tres parqueos iniciales, reservas dentro de clases y cancelación antes del inicio. No se trasladan las reglas no acordadas de cinco parqueos obligatorios, 12–72 horas de anticipación, duraciones fijas ni máximo de vehículos por tipo. La matriz docs/paridad-demo.md detalla los flujos y las adaptaciones.\n\n## Validación\n\n- 116 pruebas aprobadas localmente, incluido el recorrido estudiante → materia → vehículo → reserva recomendada → QR → ingreso/salida → reportes/auditoría.\n- Concurrencia por último cupo con selección explícita y automática.\n- Migración de datos antiguos, permisos, perfiles, materias, capacidad comprometida, mes de Costa Rica y cuentas desactivadas.\n- Ruff, formato, chequeos de Django, migraciones al día y sintaxis de los tres scripts JavaScript.\n- Acceso HTTP verificado con las tres cuentas demo en las pantallas nuevas.\n\nLas migraciones conservan datos previos. seed_demo no cambia contraseñas existentes. Pendientes originales del proyecto final: visitantes, operación sin conexión, acceso excepcional, Docker/SQL Server y mediciones de rendimiento.\n\nRefs #3, #4, #6, #7, #9.\r\n",
+      "closingIssuesReferences": [],
+      "mergedAt": "2026-11-13T04:03:40Z",
+      "number": 13,
+      "title": "Completar flujos de la demo: administración, materias, alertas e indicadores",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/pull/13"
+    },
+    {
+      "author": {
+        "id": "U_kgDOBoXujg",
+        "is_bot": false,
+        "login": "Hilvvy",
+        "name": ""
+      },
+      "body": "﻿## Excel, acceso institucional, límite de reserva y navegación lateral\n\nAgrega exportación XLSX real del historial filtrado, con fechas nativas de Costa Rica, tabla filtrable, encabezados fijos y textos protegidos frente a fórmulas. Conserva CSV. El panel propio de Administración reúne usuarios, creación/edición, roles, parqueos, reglamento y reportes.\n\nEl acceso exige correo del dominio exacto @ulacit.ed.cr; ya no acepta el identificador corto. Se valida también en creación/edición y perfil. No se generan sufijos institucionales de personas. La semilla cambia solo los antiguos correos demo, conserva contraseñas y configura el ejemplo schinchillad502@ulacit.ed.cr (Steven Chinchilla Delgado); seguridad.demo y administracion.demo son alias ficticios para la demo local, sin SSO institucional.\n\nLas reservas pueden iniciar a futuro con máximo 48 horas de anticipación. Se valida en servicio transaccional, formulario y recomendación; el límite exacto se acepta y un segundo adicional se rechaza. No cambia citas existentes.\n\nReemplaza la topbar por sidebar Material/Metro morada, mantiene el login sin navegación y agrega menú móvil con estado accesible, Escape y protección del foco de contenido oculto.\n\n## Validación\n\n- 132 pruebas aprobadas localmente; 16 específicas repetidas después de ajustar el formato XLSX.\n- Excel reabierto y verificado: filtros, fechas, permisos, sin datos, filtros inválidos y cadenas similares a fórmulas.\n- Casos de correo exacto y normalización, rechazo de identificador corto, creación de usuario desde correo y borde de 48 horas.\n- Ruff/formato, Django y migraciones al día; sintaxis JavaScript verificada.\n\nSe actualizará GitHub Projects con los nuevos elementos y Done únicamente para las historias cuyos criterios ya se cumplen. Permanecen pendientes visitantes, modo sin conexión, acceso excepcional, Docker/SQL Server y mediciones de rendimiento.\r\n",
+      "closingIssuesReferences": [],
+      "mergedAt": "2026-11-13T04:45:52Z",
+      "number": 14,
+      "title": "Excel, correo ULACIT, reservas a 48 horas y sidebar Material/Metro",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/pull/14"
+    },
+    {
+      "author": {
+        "id": "U_kgDOBoXujg",
+        "is_bot": false,
+        "login": "Hilvvy",
+        "name": ""
+      },
+      "body": "Completa los flujos pendientes de acceso en el monolito: Administración autoriza visitantes con placa/franja y código/QR; Seguridad registra ingresos excepcionales justificados con cupo y auditoría. Historial y CSV/Excel distinguen el tipo de ingreso.\n\nLa consola del dispositivo usa service worker e IndexedDB para guardar movimientos sin red, conservarlos tras recargar y sincronizarlos automáticamente al reconectar. El servidor valida identidad, asignación, horario, capacidad y orden; el UUID evita duplicados y los rechazos quedan visibles. Las transiciones y su resultado se guardan atómicamente. Sincronización hasta 24 horas, con página abierta; recursos cacheados públicos y cola separada por cuenta.\n\nValidación: 147 pruebas pytest, cinco pruebas Node incorporadas a CI, Ruff/formato, migraciones y chequeo Django. Chrome headless real: corte de red, recarga, ingreso/salida persistentes, reconexión automática y auditoría sin duplicados. Benchmark reproducible con base temporal de 10.000 reservas: máximo historial 0,3146 s; búsqueda y validación de ingreso 0,0687 s. Son tiempos locales de Django Client, sin red, navegador ni interacción humana; docs/validacion-acceso.md detalla alcance y reproducción.\n\nMigración aditiva; base local respaldada antes de actualizar. TT-01 y TT-02 quedan pendientes por acuerdo del usuario.\n\nCloses #5\nCloses #6\nCloses #9\nCloses #10\n",
+      "closingIssuesReferences": [
+        {
+          "id": "I_kwDOVKYVhM8AAAABaeLong",
+          "number": 5,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/5"
+        },
+        {
+          "id": "I_kwDOVKYVhM8AAAABaeLvzg",
+          "number": 6,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/6"
+        },
+        {
+          "id": "I_kwDOVKYVhM8AAAABaeMHbg",
+          "number": 9,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/9"
+        },
+        {
+          "id": "I_kwDOVKYVhM8AAAABaeMPkg",
+          "number": 10,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/10"
+        }
+      ],
+      "mergedAt": "2026-11-13T05:24:16Z",
+      "number": 20,
+      "title": "Completar visitantes, ingresos excepcionales y acceso sin conexión",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/pull/20"
+    },
+    {
+      "author": {
+        "id": "U_kgDOBoXujg",
+        "is_bot": false,
+        "login": "Hilvvy",
+        "name": ""
+      },
+      "body": "Integra los dos flujos nuevos de ParqueoU Demo v4 en el monolito Django: recuperación administrativa con clave temporal, sesiones invalidadas y cambio obligatorio; y QR local que abre una confirmación pública con placa parcial, sin identidad personal.\r\n\r\nLos cambios de contraseña se concentran en un servicio transaccional con auditoría; un middleware bloquea pantallas y API hasta reemplazar la clave temporal. Mi perfil permite cambiar la clave propia conservando la sesión actual. La confirmación pública entrega solo campos permitidos y la consola acepta URL o UUID previo, incluso sin conexión.\r\n\r\nValidación: 172 pruebas pytest, cinco Node, Ruff/formato, chequeos Django y migraciones. Chrome real con base temporal verifica recuperación, revocación, cambio obligatorio, confirmación pública y el recorrido de desconexión/sincronización existente. Se revisaron capturas del diseño Material/Metro.\r\n\r\nMigración aditiva con respaldo local previo; no modifica claves ni correos existentes. docs/comparacion-demo-v4.md registra qué se aprovechó y qué reglas propias se mantienen. TT-01 y TT-02 quedan pendientes.\r\n\r\nCloses #21\r\nCloses #22\r\n",
+      "closingIssuesReferences": [
+        {
+          "id": "I_kwDOVKYVhM8AAAABi6ACDQ",
+          "number": 21,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/21"
+        },
+        {
+          "id": "I_kwDOVKYVhM8AAAABi6ADiw",
+          "number": 22,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/22"
+        }
+      ],
+      "mergedAt": "2026-11-27T00:34:40Z",
+      "number": 23,
+      "title": "Integrar recuperación de claves y confirmación QR de la demo v4",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/pull/23"
+    },
+    {
+      "author": {
+        "id": "U_kgDOBoXujg",
+        "is_bot": false,
+        "login": "Hilvvy",
+        "name": ""
+      },
+      "body": "Corrige incoherencias encontradas al revisar los flujos completos: Cancelar e Ingreso solo se ofrecen en su ventana válida; Próxima reserva descarta inasistencias sin procesar; ingreso excepcional libera las ausencias antes de comprobar cupos y la tolerancia no acepta cero.\n\nLa consola local aplica ingreso/salida en orden temporal al recargar, limpia datos visibles cuando se invalida la sesión y recibe el cierre desde otras pestañas. El servidor comprueba que cada cola corresponde a la cuenta autenticada, evitando atribución incorrecta durante un cambio de sesión. Los movimientos pendientes se conservan y los reintentos continúan siendo idempotentes. Una conciliación tardía aceptada limpia expired_at sin borrar auditoría.\n\nValidación: 184 casos pytest (172 anteriores y 12 regresiones), ocho pruebas Node, Ruff/formato, Django y migraciones. Chrome real recorre vehículo → materia → reserva/QR → cancelación → retiro, móvil, paneles/reportes/Excel, desconexión/sincronización, recuperación y logout entre pestañas. docs/revision-funcional.md detalla casos y alcance.\n\nMigración aditiva de validación de tolerancia, respaldo local previo; no se reinicia la base demo. TT-01 y TT-02 siguen pendientes.\n\nRefs #6, #10, #21, #22.\n",
+      "closingIssuesReferences": [],
+      "mergedAt": "2026-11-27T04:19:04Z",
+      "number": 24,
+      "title": "Corregir coherencia de horarios, sesiones y movimientos sin conexión",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/pull/24"
+    },
+    {
+      "author": {
+        "id": "U_kgDOBoXujg",
+        "is_bot": false,
+        "login": "Hilvvy",
+        "name": ""
+      },
+      "body": "Completa la revisión funcional del PR #24: la salida en línea también verifica que su hora no preceda al ingreso. Evita intervalos invertidos cuando una entrada sin red se capturó con un reloj ligeramente adelantado. Incluye regresión que rechaza la salida anticipada y la permite al alcanzar la hora de ingreso. Pruebas de coherencia: 13 aprobadas; suite total esperada: 185. No modifica datos existentes.",
+      "closingIssuesReferences": [],
+      "mergedAt": "2026-11-27T04:23:06Z",
+      "number": 25,
+      "title": "Impedir salidas anteriores al ingreso tras sincronización",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/pull/25"
+    },
+    {
+      "author": {
+        "id": "U_kgDOB1zJ0Q",
+        "is_bot": false,
+        "login": "iZen308",
+        "name": "Ricardo Sáenz"
+      },
+      "body": "Closes #1\r\nCloses #2\r\nCloses #61\r\nCloses #62\r\n\r\n## TT-01: SQL Server 2022 y Docker Compose\r\n- El motor se elige por variables de entorno: SQLite sigue siendo el predeterminado y `PARKING_DB_ENGINE=sqlserver` usa `mssql-django` con el controlador ODBC 18.\r\n- `docker compose up --build` levanta SQL Server 2022, la aplicación y el procesador de ausencias con un solo comando; el arranque espera a la base, la crea si no existe y aplica las migraciones.\r\n- La prueba concurrente del último cupo también se ejecuta sobre SQL Server.\r\n- Nuevo workflow **SQL Server y Docker**: suite completa contra SQL Server 2022 real y prueba de arranque con Docker Compose en cada push y PR.\r\n\r\n## TT-02: arquitectura y ADR\r\n- `docs/arquitectura.md` con los diagramas de contexto y de módulos.\r\n- ADR-001 (monolito modular con Django), ADR-002 (Microsoft SQL Server como motor objetivo) y ADR-003 (una app con módulos por dominio).\r\n\r\n## Criterios de aceptación\r\n| Issue | Criterio | Evidencia |\r\n| --- | --- | --- |\r\n| TT-01 | Estructura base con organización por dominio | ADR-003 documenta la decisión y la estructura de módulos |\r\n| TT-01 | Docker Compose levanta app y SQL Server con un comando | Trabajo \"Docker Compose levanta el sistema completo\" del CI |\r\n| TT-01 | CI ejecuta pytest en cada PR | Workflows Calidad y SQL Server y Docker |\r\n| TT-01 | README para un equipo nuevo | Sección \"Docker Compose y SQL Server\" |\r\n| TT-02 | Diagramas de contexto y módulos | `docs/arquitectura.md` |\r\n| TT-02 | ADR del monolito modular | `docs/adr/ADR-001` |\r\n| TT-02 | ADR de SQL Server | `docs/adr/ADR-002` |\r\n| TT-02 | Revisión por otro integrante | Revisión de este PR |\r\n",
+      "closingIssuesReferences": [
+        {
+          "id": "I_kwDOVKYVhM8AAAABaeLNJQ",
+          "number": 1,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/1"
+        },
+        {
+          "id": "I_kwDOVKYVhM8AAAABaeLUpg",
+          "number": 2,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/2"
+        },
+        {
+          "id": "I_kwDOVKYVhM8AAAABl7MW4Q",
+          "number": 61,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/61"
+        },
+        {
+          "id": "I_kwDOVKYVhM8AAAABl7Mfng",
+          "number": 62,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/62"
+        }
+      ],
+      "mergedAt": "2026-12-09T03:20:14Z",
+      "number": 60,
+      "title": "TT-01 y TT-02: SQL Server 2022, Docker Compose, arquitectura y ADR",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/pull/60"
+    },
+    {
+      "author": {
+        "id": "U_kgDOB1zJ0Q",
+        "is_bot": false,
+        "login": "iZen308",
+        "name": "Ricardo Sáenz"
+      },
+      "body": "## Qué cambia\nAgrega `parking/tests/test_capacity_unit.py` con 16 pruebas unitarias de `peak_occupancy`, sin base de datos ni cliente HTTP.\n\n## Por qué\nLa suite tenía muy pocas pruebas unitarias puras; casi todas pasan por el ORM o por el cliente de Django. Estas pruebas fortalecen la base de la pirámide con casos rápidos y deterministas sobre la regla que impide la sobreasignación (HU-02).\n\n## Casos cubiertos\nVentana sin intervalos, intervalos idénticos, traslape parcial y anidado, intervalos disjuntos y adyacentes (la salida libera antes de la entrada), bordes de la ventana, recorte de intervalos amplios, precisión por minuto, independencia del orden y una carga escalonada de 100 reservas.\n\n## Verificación\n- 16 pruebas aprobadas en 0,05 s; Ruff sin hallazgos.\n- Mutación manual: invertir el orden salida/entrada en el mismo instante hace fallar 4 pruebas.\n- Hacer inclusivos los bordes de la ventana no cambia ningún resultado: es un mutante equivalente, porque un intervalo que solo toca el borde nunca suma ocupación.\n",
+      "closingIssuesReferences": [],
+      "mergedAt": "2026-12-10T07:09:18Z",
+      "number": 45,
+      "title": "Pruebas unitarias del cálculo de ocupación máxima",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/pull/45"
+    },
+    {
+      "author": {
+        "id": "U_kgDOB1zJ0Q",
+        "is_bot": false,
+        "login": "iZen308",
+        "name": "Ricardo Sáenz"
+      },
+      "body": "## Qué cambia\n- Divide el workflow **Calidad** en tres trabajos: análisis estático, pruebas con cobertura y seguridad.\n- pytest-cov con umbral mínimo de 90 %; el porcentaje aparece en el resumen de la ejecución.\n- Publica como artefactos los reportes JUnit (pytest y Node), la cobertura XML/HTML y los JSON de pip-audit y Bandit.\n- pip-audit revisa vulnerabilidades conocidas en las dependencias; Bandit bloquea hallazgos de severidad media o alta.\n- Cancela ejecuciones obsoletas de la misma rama y documenta el pipeline en el README.\n\n## Por qué\nLa sección 21 de las instrucciones pide que el pipeline explique análisis, pruebas, validaciones y artefactos. El workflow anterior no publicaba evidencia ni revisaba seguridad.\n\n## Verificación local\n- 185 pruebas Python aprobadas, cobertura de 94,5 %.\n- 8 pruebas Node aprobadas.\n- pip-audit: sin vulnerabilidades conocidas.\n- Bandit: 0 hallazgos medios o altos; 2 bajos documentados en el README (valor local por defecto de `SECRET_KEY` y la ruta `/clave/`).\n",
+      "closingIssuesReferences": [],
+      "mergedAt": "2026-12-10T07:09:51Z",
+      "number": 46,
+      "title": "Cobertura, reportes y análisis de seguridad en CI",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/pull/46"
+    },
+    {
+      "author": {
+        "id": "U_kgDOB1zJ0Q",
+        "is_bot": false,
+        "login": "iZen308",
+        "name": "Ricardo Sáenz"
+      },
+      "body": "## Qué cambia\n- **`start.cmd`**: inicia la aplicación en Windows sin depender de la política de ejecución de PowerShell, que bloquea `.\\start.ps1` en muchos equipos.\n- **`start.ps1` y nuevo `start.sh`**: verifican el entorno virtual y el puerto, aplican migraciones pendientes y detienen el procesador al cerrar el servidor.\n- **`.gitattributes`**: fija los saltos de línea. Corrige un defecto real: al clonar en Windows, `docker/entrypoint.sh` quedaba con CRLF y Docker Compose fallaba con `/bin/sh^M`.\n- **`scripts/smoke_install.py`**: verifica de punta a punta que la aplicación responde y que un usuario puede ingresar.\n- **Workflow \"Instalación limpia\"**: repite los pasos del README en Windows, macOS y Linux con Python 3.12, 3.13 y 3.14 (9 combinaciones) en cada push y pull request.\n- **README**: instrucciones por sistema operativo y tabla de solución de problemas.\n\n## Verificación\n- Instalación limpia local siguiendo el README: clonar, instalar, migrar, `seed_demo`, `start.sh` e ingreso por HTTP.\n- `smoke_install.py` aprueba con la clave correcta y falla con una incorrecta.\n- Suite completa: 189 aprobadas.\n",
+      "closingIssuesReferences": [],
+      "mergedAt": "2026-12-10T07:13:18Z",
+      "number": 64,
+      "title": "Instalación confiable en Windows, macOS y Linux",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/pull/64"
+    },
+    {
+      "author": {
+        "id": "U_kgDOB1zJ0Q",
+        "is_bot": false,
+        "login": "iZen308",
+        "name": "Ricardo Sáenz"
+      },
+      "body": "## Qué cambia\n`seed_demo` deja el sistema listo para mostrar todas las funcionalidades el día de la presentación.\n\n| Cuenta | Correo | Para demostrar |\n| --- | --- | --- |\n| estudiante | estudiante.demo@ulacit.ed.cr | Horario realista, historial, reserva confirmada (QR y cancelación) |\n| estudiante2 | andres.demo@ulacit.ed.cr | Motocicleta dentro del Parqueo Norte (salida en vivo, ocupación) |\n| oficial | seguridad.demo@ulacit.ed.cr | Ingresos, salidas, ingresos excepcionales, modo sin conexión |\n| administrador | administracion.demo@ulacit.ed.cr | Usuarios, parqueos, reglamento, visitas, reportes, indicadores, auditoría |\n| temporal | temporal.demo@ulacit.ed.cr | Cambio obligatorio de clave temporal |\n| exalumno | exalumno.demo@ulacit.ed.cr | Cuenta desactivada |\n\nLa contraseña se define al ejecutar el comando; no está en el código.\n\n- Horarios realistas y una sesión de demostración alrededor de la hora en que se ejecuta el comando.\n- Historial de dos semanas generado con los servicios de la aplicación: finalizadas, canceladas, vencidas, una visita y un ingreso excepcional, con auditoría coherente.\n- Idempotente: no duplica datos ni cambia contraseñas.\n- La pantalla de ingreso deja de mostrar un correo real como ejemplo.\n\n## Verificación\n- `test_seed_demo.py`: 8 pruebas (estados, cuentas, idempotencia y ejecución a distintas horas de la semana).\n- Suite completa: 197 aprobadas.\n- Prueba de punta a punta sobre una base nueva: ninguna página con error 500 para estudiante, Seguridad y Administración.\n\n## Para presentar\n```\npython manage.py migrate\npython manage.py seed_demo\n```\nEjecutarlo el mismo día de la presentación, unas horas antes.\n",
+      "closingIssuesReferences": [],
+      "mergedAt": "2026-12-10T07:13:22Z",
+      "number": 63,
+      "title": "Demostración completa para la presentación (seed_demo)",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/pull/63"
+    },
+    {
+      "author": {
+        "id": "U_kgDOBoXujg",
+        "is_bot": false,
+        "login": "Hilvvy",
+        "name": ""
+      },
+      "body": "Agrega 55 pruebas unitarias sin base de datos: 12 para el límite de 48 horas, 23 para placas y correo institucional y 20 para extraer códigos del QR. Incluye los bordes exactos y entradas inválidas.\r\n\r\nCorrige la semilla para conservar clave y estado de cuentas existentes aunque nunca hayan ingresado. Valida las claves nuevas antes de completar la carga y revierte toda la operación si falla. La salida muestra el correo realmente conservado. Dos pruebas de regresión verifican estos casos. La cobertura excluye el código de las propias pruebas.\r\n\r\nValidación local: 270 pruebas Python y ocho Node aprobadas; recorrido completo en Chrome, Ruff, configuración y migraciones correctos. Cobertura de líneas de aplicación: 93,26 %. Bandit sin hallazgos medios o altos. El lector extrae el UUID sin abrir la URL; la autorización sigue en el servidor.\r\n\r\nCloses #47\r\nCloses #51\r\nCloses #56\r\n\r\nCloses #66\r\n",
+      "closingIssuesReferences": [
+        {
+          "id": "I_kwDOVKYVhM8AAAABl6xxxQ",
+          "number": 47,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/47"
+        },
+        {
+          "id": "I_kwDOVKYVhM8AAAABl60BUw",
+          "number": 51,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/51"
+        },
+        {
+          "id": "I_kwDOVKYVhM8AAAABl60hVw",
+          "number": 56,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/56"
+        },
+        {
+          "id": "I_kwDOVKYVhM8AAAABnCRk2Q",
+          "number": 66,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/66"
+        }
+      ],
+      "mergedAt": "2026-12-10T07:27:38Z",
+      "number": 65,
+      "title": "Completa pruebas unitarias y protege los datos demo existentes",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/pull/65"
+    },
+    {
+      "author": {
+        "id": "U_kgDOBoXujg",
+        "is_bot": false,
+        "login": "Hilvvy",
+        "name": ""
+      },
+      "body": "Consolida el informe y los manuales con el producto evaluado en `32b9720`: 270 pruebas Python, ocho JavaScript, 93,26 % de cobertura de aplicación y 22 defectos registrados y cerrados. Conserva el corte explícito para que los commits documentales posteriores no cambien las cifras.\n\nIncluye Word y PDF del informe, manuales y 19 casos de doce campos, escenarios corregidos, trazabilidad de 14 historias, Pareto e Ishikawa, gestión de cambios y evidencia estable de CI. Agrega una presentación local de doce diapositivas en HTML/PDF y notas de defensa. Se inspeccionaron las páginas renderizadas y todas las diapositivas.\n\nLas cuatro grabaciones localizadas se reunieron en la raíz del curso de OneDrive. Permanecen abiertos #48, #53, #54 y #57: prueba cruzada, grabaciones faltantes/nuevas, compromiso por Sprint y revisión independiente. No se inventan firmas, reuniones ni resultados. La copia consolidada del informe se entrega como archivo nuevo; el Word institucional anterior se conserva.\n\nValidación: Ruff y formato correctos; tablas y figuras revisadas en las exportaciones PDF de Word. Los tres workflows del código base aprobaron y el cambio documental vuelve a ejecutar CI.\n\nCloses #49\nCloses #50\nCloses #52\nCloses #55\nCloses #58\nCloses #59\n",
+      "closingIssuesReferences": [
+        {
+          "id": "I_kwDOVKYVhM8AAAABl6yAwQ",
+          "number": 49,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/49"
+        },
+        {
+          "id": "I_kwDOVKYVhM8AAAABl6yGwg",
+          "number": 50,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/50"
+        },
+        {
+          "id": "I_kwDOVKYVhM8AAAABl60H8A",
+          "number": 52,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/52"
+        },
+        {
+          "id": "I_kwDOVKYVhM8AAAABl60atA",
+          "number": 55,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/55"
+        },
+        {
+          "id": "I_kwDOVKYVhM8AAAABl60zfQ",
+          "number": 58,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/58"
+        },
+        {
+          "id": "I_kwDOVKYVhM8AAAABl606Qw",
+          "number": 59,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/59"
+        }
+      ],
+      "mergedAt": "2026-12-11T03:28:34Z",
+      "number": 67,
+      "title": "Consolida informe, manuales y evidencia para la entrega final",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/pull/67"
+    },
+    {
+      "author": {
+        "id": "U_kgDOBoXujg",
+        "is_bot": false,
+        "login": "Hilvvy",
+        "name": ""
+      },
+      "body": "Registra las capturas aportadas por Steven como conformidad general del equipo. Edson responde expresamente sobre el proyecto y las historias; Adrián aprueba su parte y deja una observación sobre el guion; David expresa aprobación sin contexto adicional visible.\n\nLa constancia conserva horas y transcripción, distingue la fecha de incorporación de la fecha original no visible y acompaña el checklist aplicado. No atribuye pruebas técnicas por criterio, ceremonias ni prueba cruzada. Los originales se conservan en la copia local bajo OneDrive; GitHub publica la transcripción sin el teléfono visible y sus hashes de procedencia.\n\nActualiza la revisión general del backlog mediante una constancia que acompaña los Word/PDF anteriores; no altera las cifras del código evaluado ni las otras tareas pendientes. Cambio documental, sin modificaciones de aplicación.\n\nCloses #57\n",
+      "closingIssuesReferences": [
+        {
+          "id": "I_kwDOVKYVhM8AAAABl60opg",
+          "number": 57,
+          "repository": {
+            "id": "R_kgDOVKYVhA",
+            "name": "gestion-parqueos",
+            "owner": {
+              "id": "U_kgDOBoXujg",
+              "login": "Hilvvy"
+            }
+          },
+          "url": "https://github.com/Hilvvy/gestion-parqueos/issues/57"
+        }
+      ],
+      "mergedAt": "2026-12-11T04:18:35Z",
+      "number": 68,
+      "title": "Documenta la conformidad del equipo con el proyecto y las historias",
+      "url": "https://github.com/Hilvvy/gestion-parqueos/pull/68"
+    }
+  ],
+  "hitos": [
+    {
+      "number": 1,
+      "title": "Primer entregable",
+      "description": "Propuesta inicial, acta constitutiva, EDT, backlog, arquitectura y estándares",
+      "created_at": "2026-10-28T02:33:24Z",
+      "due_on": null,
+      "state": "open"
+    },
+    {
+      "number": 2,
+      "title": "Segundo entregable",
+      "description": "Diseño detallado y documentación técnica",
+      "created_at": "2026-10-28T02:33:25Z",
+      "due_on": null,
+      "state": "open"
+    },
+    {
+      "number": 3,
+      "title": "Entrega final",
+      "description": "Prototipo funcional, pruebas, documentación final y defensa técnica",
+      "created_at": "2026-10-28T02:33:26Z",
+      "due_on": null,
+      "state": "open"
+    }
+  ]
+}

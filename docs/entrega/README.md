@@ -12,7 +12,7 @@ Código de producto evaluado: 32b9720 (PR #65, cambio probado cd0467b). Fecha: 1
 | trazabilidad.md | Catorce historias, código, prueba, defecto y resultado |
 | defectos-y-causas.md | Registro, Pareto, Ishikawa y acciones |
 | gestion-cambios.md | PR, fecha, motivo, responsable e historias |
-| calidad-proceso.md | Entregas verificables y datos de Sprint pendientes |
+| calidad-proceso.md | Seis periodos reconstruidos, cierres, arrastre y métricas reales |
 | revision-requisitos.md | Checklist aplicado y conformidad general del equipo |
 | conformidad-equipo.md | Mensajes aportados, horas visibles y alcance de la aprobación |
 | prueba-cruzada-pendiente.md | Plan y acta sin resultados inventados |
@@ -21,8 +21,8 @@ Código de producto evaluado: 32b9720 (PR #65, cambio probado cd0467b). Fecha: 1
 
 ## Pendientes que requieren al equipo
 
-1. Ejecutar y confirmar la prueba cruzada con Grupo 2 (#48).
-2. Confirmar fechas y compromiso original por Sprint para calcular cumplimiento (#54).
+1. Confirmar el otro equipo y ejecutar la prueba cruzada (#48); existe una observación de David sobre el número de grupo.
+2. Revisar la reconstrucción del proceso (#54). Las fechas y métricas observables están calculadas; los compromisos originales no quedaron registrados.
 3. Localizar grabación del 30/09 y realizar dos Daily y una Sprint Review reales (#53).
 4. Revisar el informe consolidado, los manuales y el guion antes de la entrega y defensa.
 
@@ -35,3 +35,5 @@ Las copias Word y PDF están en [archivos/](archivos/). La defensa contiene doce
 ## Actualización de la revisión
 
 La constancia conformidad-equipo.md incorpora mensajes recibidos después de preparar los Word y PDF. Actualiza la conformidad general del backlog; los archivos anteriores conservan su corte y deben leerse con esta constancia. No acredita la prueba cruzada ni los compromisos por Sprint.
+
+La reconstrucción calidad-proceso.md amplía la sección 6 del informe con seis ventanas semanales y fuentes verificables hasta #68. No representa esas ventanas como Sprints aprobados. La prueba cruzada espera confirmar el otro equipo, según la observación de David en #48.
