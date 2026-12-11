@@ -23,8 +23,8 @@ Código de producto evaluado: 32b9720 (PR #65, cambio probado cd0467b). Fecha: 1
 
 1. Ejecutar y confirmar la prueba cruzada con Grupo 2 (#48).
 2. Confirmar fechas y compromiso original por Sprint para calcular cumplimiento (#54).
-4. Localizar grabación del 30/09 y realizar dos Daily y una Sprint Review reales (#53).
-5. Revisar el informe consolidado, los manuales y el guion antes de la entrega y defensa.
+3. Localizar grabación del 30/09 y realizar dos Daily y una Sprint Review reales (#53).
+4. Revisar el informe consolidado, los manuales y el guion antes de la entrega y defensa.
 
 Las cuatro grabaciones del 13, 20 y 27 de octubre y 3 de noviembre se reunieron en Grabaciones del Proyecto, en la raíz de la carpeta del curso de OneDrive. Se verificó existencia por nombre, sin atribuir acuerdos ni ceremonias a su contenido.
 
