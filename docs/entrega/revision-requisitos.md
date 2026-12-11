@@ -1,6 +1,6 @@
 # Revisión de requisitos
 
-Fecha: 10 de diciembre de 2026. Revisión técnica asistida realizada durante la integración de Hilvvy. No se presenta como revisión independiente de otro integrante.
+Revisión técnica asistida durante la integración de Hilvvy. Actualización del 10 de diciembre de 2026, 22:15 (Costa Rica): se incorporó la conformidad del equipo aportada mediante capturas. La aplicación técnica del checklist y los mensajes de los compañeros se distinguen a continuación.
 
 ## Checklist aplicado
 
@@ -15,20 +15,20 @@ Fecha: 10 de diciembre de 2026. Revisión técnica asistida realizada durante la
 
 | Historia | Resultado de revisión | Acción |
 | --- | --- | --- |
-| HU-01 | Criterios trazables a código y pruebas; revisión por pares pendiente | Conservar criterios vigentes |
-| HU-02 | Criterios trazables a código y pruebas; revisión por pares pendiente | Conservar criterios vigentes |
-| HU-03 | Criterios trazables a código y pruebas; revisión por pares pendiente | Escenario alternativo corregido |
-| HU-04 | Criterios trazables a código y pruebas; revisión por pares pendiente | Conservar criterios vigentes |
-| HU-05 | Criterios trazables a código y pruebas; revisión por pares pendiente | Conservar criterios vigentes |
-| HU-06 | Criterios trazables a código y pruebas; revisión por pares pendiente | Conservar criterios vigentes |
-| HU-07 | Criterios trazables a código y pruebas; revisión por pares pendiente | Conservar criterios vigentes |
-| HU-08 | Criterios trazables a código y pruebas; revisión por pares pendiente | Conservar criterios vigentes |
-| HU-09 | Criterios trazables a código y pruebas; revisión por pares pendiente | Agregar escenarios de cierre |
-| HU-10 | Criterios trazables a código y pruebas; revisión por pares pendiente | Agregar escenarios de cierre |
-| HU-11 | Criterios trazables a código y pruebas; revisión por pares pendiente | Agregar escenarios de cierre |
-| HU-12 | Criterios trazables a código y pruebas; revisión por pares pendiente | Agregar escenarios de cierre |
-| HU-13 | Criterios trazables a código y pruebas; revisión por pares pendiente | Agregar escenarios de cierre |
-| HU-14 | Criterios trazables a código y pruebas; revisión por pares pendiente | Agregar escenarios de cierre |
+| HU-01 | Criterios trazables a código y pruebas; conformidad general del backlog registrada | Conservar criterios vigentes |
+| HU-02 | Criterios trazables a código y pruebas; conformidad general del backlog registrada | Conservar criterios vigentes |
+| HU-03 | Criterios trazables a código y pruebas; conformidad general del backlog registrada | Escenario alternativo corregido |
+| HU-04 | Criterios trazables a código y pruebas; conformidad general del backlog registrada | Conservar criterios vigentes |
+| HU-05 | Criterios trazables a código y pruebas; conformidad general del backlog registrada | Conservar criterios vigentes |
+| HU-06 | Criterios trazables a código y pruebas; conformidad general del backlog registrada | Conservar criterios vigentes |
+| HU-07 | Criterios trazables a código y pruebas; conformidad general del backlog registrada | Conservar criterios vigentes |
+| HU-08 | Criterios trazables a código y pruebas; conformidad general del backlog registrada | Conservar criterios vigentes |
+| HU-09 | Criterios trazables a código y pruebas; conformidad general del backlog registrada | Agregar escenarios de cierre |
+| HU-10 | Criterios trazables a código y pruebas; conformidad general del backlog registrada | Agregar escenarios de cierre |
+| HU-11 | Criterios trazables a código y pruebas; conformidad general del backlog registrada | Agregar escenarios de cierre |
+| HU-12 | Criterios trazables a código y pruebas; conformidad general del backlog registrada | Agregar escenarios de cierre |
+| HU-13 | Criterios trazables a código y pruebas; conformidad general del backlog registrada | Agregar escenarios de cierre |
+| HU-14 | Criterios trazables a código y pruebas; conformidad general del backlog registrada | Agregar escenarios de cierre |
 
 ## Hallazgos
 
@@ -39,6 +39,10 @@ Fecha: 10 de diciembre de 2026. Revisión técnica asistida realizada durante la
 5. Los horarios son autodeclarados o de demostración, sin validación contra matrícula institucional.
 6. HU-09 a HU-14 son ampliaciones posteriores al backlog inicial. Su relación con RF/RNF se declara en trazabilidad.md sin inventar requisitos numerados retroactivos.
 
-## Revisión por pares pendiente
+## Conformidad del equipo
 
-Otro integrante debe contrastar los catorce renglones con los issues, registrar nombre, fecha, observaciones y conformidad o cambios. La tabla no contiene una firma ni una aceptación atribuida a alguien que no revisó. El PR #65 solicita revisión a iZen308 para los cambios técnicos; esa solicitud no acredita la revisión del backlog.
+Steven aportó tres capturas de la conversación. Edson respondió afirmativamente a la consulta explícita sobre el proyecto y las historias de usuario. Adrián aprobó su parte y dejó una observación sobre prepararse con el guion. David expresó conformidad general; su captura no muestra el mensaje al que responde.
+
+La [constancia de revisión](conformidad-equipo.md) conserva las transcripciones, las horas visibles y el alcance. Los originales se guardaron en la copia local de entrega, dentro de `evidencia_revisiones`. No se publican las capturas en GitHub porque una muestra un teléfono personal.
+
+Se registra la conformidad general de Edson sobre el proyecto y el backlog, junto con el checklist técnico aplicado a HU-01 a HU-14. Los mensajes no muestran una comprobación individual de cada criterio, una firma ni la ejecución de pruebas por los compañeros. Tampoco acreditan una prueba cruzada o compromisos por Sprint.
